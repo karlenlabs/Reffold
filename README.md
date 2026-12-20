@@ -46,13 +46,13 @@
 ## Как это выглядит
 
 <p align="center">
-  <img src="docs/screens/1.3/gallery-Aurora.png" alt="Галерея Reffold в скине Aurora" width="860">
+  <img src="docs/screens/1.3/gallery-Graphite.png" alt="Галерея Reffold в скине Graphite" width="860">
 </p>
 
 <table>
   <tr>
     <td><img src="docs/screens/1.3/gallery-Pocket.png" alt="Скин Pocket"></td>
-    <td><img src="docs/screens/1.3/gallery-Graphite.png" alt="Скин Graphite"></td>
+    <td><img src="docs/screens/1.3/gallery-Aurora.png" alt="Скин Aurora"></td>
     <td><img src="docs/screens/1.3/gallery-Frost.png" alt="Скин Frost"></td>
   </tr>
   <tr>
