@@ -1,0 +1,27 @@
+{"TaskbarOwner":"explorer","Bar":"0,1380,2560,1440","Tray":"2010,1380,2560,1440"}
+{"TaskbarOwner":"explorer","InsideTaskbar":true,"ChildOfTaskbar":true,"IconSize":"40 x 40","BatteryHubPresent":true,"CenterReceivesMouse":true}
+strip ms 1441
+{"phase":"idle","sampleMs":15012,"cpuMs":62.5,"wsMiB":171.4,"privateMiB":96.3,"handles":408}
+visible ms 547
+{"phase":"first open","sampleMs":1256,"cpuMs":875.0,"wsMiB":264.8,"privateMiB":197.3,"handles":691}
+Gallery count 8 кадров
+Viewer 1 / 8
+{"control":"PickerButton","name":"Пипетка (I)","help":"Пипетка (I)","keyboard":true}
+{"control":"TextButton","name":"Извлечь текст (T)","help":"Извлечь текст (T)","keyboard":true}
+{"control":"ActualSize","name":"Исходный размер","help":"Исходный размер (1)","keyboard":true}
+{"control":"ZoomIn","name":"Увеличить (+)","help":"Увеличить (+)","keyboard":true}
+{"control":"Back","name":"Назад к галерее","help":"Назад к галерее","keyboard":true}
+{"control":"InfoToggle","name":"Скрыть сведения","help":"Скрыть сведения","keyboard":true}
+{"control":"ExpandToggle","name":"Развернуть просмотр (F11)","help":"Развернуть просмотр (F11)","keyboard":true}
+{"control":"NextFrame","name":"Следующий кадр (→)","help":"Следующий кадр (→)","keyboard":true}
+{"phase":"view","sampleMs":806,"cpuMs":140.62,"wsMiB":315.5,"privateMiB":246.4,"handles":731}
+{"phase":"hidden","sampleMs":3000,"cpuMs":156.25,"wsMiB":315.8,"privateMiB":246.4,"handles":731}
+visible ms 24
+{"phase":"hidden after 1 cycle","sampleMs":12003,"cpuMs":15.62,"wsMiB":316.1,"privateMiB":251.3,"handles":729}
+{"phase":"idle 1","sampleMs":30012,"cpuMs":15.62,"wsMiB":315.9,"privateMiB":251.2,"handles":719}
+{"phase":"idle 2","sampleMs":30015,"cpuMs":31.25,"wsMiB":315.8,"privateMiB":251.1,"handles":716}
+{"phase":"idle 3","sampleMs":30003,"cpuMs":15.62,"wsMiB":315.8,"privateMiB":251.1,"handles":716}
+{"phase":"idle 4","sampleMs":30009,"cpuMs":46.88,"wsMiB":310.4,"privateMiB":251.1,"handles":716}
+{"phase":"idle 5","sampleMs":30002,"cpuMs":15.62,"wsMiB":309.4,"privateMiB":251.1,"handles":716}
+{"phase":"idle 6","sampleMs":30003,"cpuMs":78.12,"wsMiB":303.6,"privateMiB":247.5,"handles":727}
+{"CleanExit":0,"TestLibrary":"work\\audit65\\sample-f301fde3"}

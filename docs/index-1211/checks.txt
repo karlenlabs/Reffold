@@ -1,0 +1,21 @@
+Smoke 237 PASS
+LibraryIntegrity 66 PASS
+Settings 144 PASS
+ResponsiveLayout 10 PASS
+Startup 21 PASS
+MemoryIdle 10 PASS
+ViewerMotion 41 PASS
+GalleryPerformance 1 PASS
+Diagnostics 19 PASS
+ImageProcessing 69 PASS
+workflow 12 PASS
+seedcheck 16 PASS
+recovery 17 PASS
+package-diagnostics 14 PASS
+LayoutEvents 9 PASS
+Total 686 PASS
+Monitors build only
+
+Reffold 1.2.1 internal / SDK 10.0.405 / SHA-256
+8FCD05F7414D30FCB43878ADF33C2C5D2737E008FB4B503EC70D3B9FF66B7750  Reffold/Reffold.exe
+2201E5F14598612F0F3427AAC78285CF7415F3FCD28598DC58276202F01204C7  Reffold-1.2.1-win-x64.zip

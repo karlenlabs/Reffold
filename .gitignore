@@ -1,0 +1,10 @@
+**/bin/
+**/obj/
+dist/
+work/
+*.user
+# Release binaries are attached to GitHub Releases, not committed (Reffold.exe exceeds 100 MB).
+releases/
+# Archived copies of the prototype folders next to them.
+prototypes/*.zip
+*.log

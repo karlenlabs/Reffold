@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 256 256" fill="none">
+  <title>Reffold · Fox</title>
+  <defs>
+    <linearGradient id="fur" x1=".3" y1="0" x2=".45" y2="1"><stop offset="0" stop-color="#ffb334"/><stop offset=".52" stop-color="#ff5b16"/><stop offset="1" stop-color="#a02d12"/></linearGradient>
+    <linearGradient id="ear" x1="0" y1="0" x2=".28" y2="1"><stop offset="0" stop-color="#ffcd39"/><stop offset="1" stop-color="#ff7910"/></linearGradient>
+    <linearGradient id="inside" x1="0" y1=".2" x2=".3" y2="1"><stop offset="0" stop-color="#451738"/><stop offset="1" stop-color="#962135"/></linearGradient>
+    <linearGradient id="cap" x1="0" y1="0" x2=".32" y2=".9"><stop offset="0" stop-color="#ffa810"/><stop offset=".5" stop-color="#ff5d0c"/><stop offset="1" stop-color="#de2f0b"/></linearGradient>
+    <linearGradient id="sun" x1=".23" y1=".3" x2=".88" y2=".55"><stop offset="0" stop-color="#ff8c06"/><stop offset="1" stop-color="#ffd443"/></linearGradient>
+    <linearGradient id="right" x1=".4" y1=".22" x2=".8" y2=".9"><stop offset="0" stop-color="#ffb020"/><stop offset="1" stop-color="#f85b13"/></linearGradient>
+    <linearGradient id="left" x1=".1" y1=".4" x2=".68" y2=".57"><stop offset="0" stop-color="#ff941d"/><stop offset="1" stop-color="#e32b0c"/></linearGradient>
+    <linearGradient id="shadow" x1="0" y1=".3" x2="1" y2=".8"><stop offset="0" stop-color="#bc200e"/><stop offset="1" stop-color="#ff7814"/></linearGradient>
+    <linearGradient id="ridge" x1="0" y1=".05" x2=".35" y2="1"><stop offset="0" stop-color="#ffcf43"/><stop offset="1" stop-color="#ff720d"/></linearGradient>
+    <linearGradient id="cream" x1="0" y1=".3" x2="1" y2=".6"><stop offset="0" stop-color="#ffd590"/><stop offset=".53" stop-color="#fff6dc"/><stop offset="1" stop-color="#ffca76"/></linearGradient>
+  </defs>
+  <path d="M37 118L16 32Q14 21 24 26L94 65L128 58L162 65L232 26Q242 21 240 32L219 118L241 156Q244 161 237 165L136 228Q128 233 120 228L19 165Q12 161 15 156Z" fill="url(#fur)"/>
+  <path d="M16 32Q14 21 24 26L96 66L41 126Z" fill="url(#ear)"/>
+  <path d="M240 32Q242 21 232 26L160 66L215 126Z" fill="url(#ear)"/>
+  <path d="M34 52L77 77L47 109Z" fill="url(#inside)"/>
+  <path d="M222 52L179 77L209 109Z" fill="url(#inside)"/>
+  <path d="M15 157L74 79L128 58L181 79L241 157L128 221Z" fill="url(#cap)"/>
+  <path d="M15 158L74 79L128 58L88 122Z" fill="url(#sun)"/>
+  <path d="M241 158L182 79L128 58L168 122Z" fill="url(#right)"/>
+  <path d="M16 157L88 122L128 212L128 230L18 163Z" fill="url(#left)"/>
+  <path d="M240 157L168 122L128 212L128 230L238 163Z" fill="url(#shadow)"/>
+  <path d="M88 122L128 211L128 58Z" fill="#ffb02d"/>
+  <path d="M168 122L128 211L128 58Z" fill="url(#ridge)"/>
+  <path d="M17 159L91 151L128 205L165 151L239 159L137 225Q128 230 119 225Z" fill="url(#cream)"/>
+  <path d="M17 159L91 151L128 205L81 175Z" fill="#fffdf2"/>
+  <path d="M239 159L165 151L128 205L175 175Z" fill="#fff5c9"/>
+  <path d="M63 131L94 140L104 163L82 155Q68 150 63 131ZM193 131L162 140L152 163L174 155Q188 150 193 131Z" fill="#201734"/>
+  <path d="M112 200Q109 193 117 193H139Q147 193 144 200L134 212Q128 218 122 212Z" fill="#1e1830"/>
+</svg>

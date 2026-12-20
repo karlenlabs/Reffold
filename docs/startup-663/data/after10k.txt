@@ -1,0 +1,10 @@
+{"TaskbarOwner":"explorer","Bar":"0,1380,2560,1440","Tray":"2010,1380,2560,1440"}
+{"TaskbarOwner":"explorer","InsideTaskbar":true,"ChildOfTaskbar":true,"IconSize":"40 x 40","BatteryHubPresent":true,"CenterReceivesMouse":true}
+strip ms 361
+visible ms 469
+Gallery visible from launch ms 833
+First state Загрузка… at 1173
+Matching result from launch ms 3289
+Gallery count 10000 кадров
+Viewer 1 / 10000
+{"CleanExit":0,"TestLibrary":"work\\audit65\\run-d8e791952bb84594b7a7901e84ac37e0"}

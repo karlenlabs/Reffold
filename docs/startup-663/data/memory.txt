@@ -1,0 +1,22 @@
+{"TaskbarOwner":"explorer","Bar":"0,1380,2560,1440","Tray":"2010,1380,2560,1440"}
+{"TaskbarOwner":"explorer","InsideTaskbar":true,"ChildOfTaskbar":true,"IconSize":"40 x 40","BatteryHubPresent":true,"CenterReceivesMouse":true}
+strip ms 419
+{"phase":"idle","sampleMs":5014,"cpuMs":0.0,"wsMiB":153.4,"privateMiB":116.0,"handles":488}
+Duplicate instance exit 0
+visible ms 682
+{"phase":"first open","sampleMs":1256,"cpuMs":703.12,"wsMiB":230.9,"privateMiB":195.5,"handles":772}
+Gallery count 10000 кадров
+Search UIA signal 9847 setMs 35 result 1 кадр in 64 ms
+Search UIA signal 6428 setMs 17 result 1 кадр in 47 ms
+Search UIA signal 8641 setMs 16 result 1 кадр in 46 ms
+Search UIA signal 3017 setMs 18 result 1 кадр in 47 ms
+Search UIA signal 1143 setMs 14 result 1 кадр in 31 ms
+Viewer 1 / 10000
+After navigation 2 / 10000
+{"phase":"view","sampleMs":813,"cpuMs":515.62,"wsMiB":253.1,"privateMiB":206.8,"handles":827}
+{"phase":"hidden","sampleMs":3001,"cpuMs":218.75,"wsMiB":251.4,"privateMiB":204.5,"handles":816}
+visible ms 22
+{"phase":"idle 18s","sampleMs":16001,"cpuMs":62.5,"wsMiB":179.4,"privateMiB":132.6,"handles":807}
+visible ms 21
+Search after idle 1 кадр in 32 ms
+{"CleanExit":0,"TestLibrary":"work\\audit65\\run-d8e791952bb84594b7a7901e84ac37e0"}

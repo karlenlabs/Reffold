@@ -1,0 +1,433 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pocket, Graphite, Tide и Frost · Сравнение</title><style>
+*{box-sizing:border-box}
+body{margin:0;--bg:#111115;--ink:#f7f6fc;--muted:#aaa9b7;--line:#ffffff1a;--panel:#1b1b20;--tray:#242429;--accent:#cbbaff;--ok:#70edb0;background:var(--bg);color:var(--ink);font:15px/1.5 "Segoe UI",sans-serif}
+body.day{--bg:#eeeef4;--ink:#171721;--muted:#595966;--line:#17142a22;--panel:#fafafe;--tray:#e2e4ec;--accent:#57409e;--ok:#087744}
+main{width:min(720px,94%);margin:auto;padding:32px 0 110px}
+header,.bar,.actions,.row{display:flex;align-items:center;gap:12px}
+header,.row{justify-content:space-between}
+header{margin-bottom:20px;font-weight:600}
+button{color:inherit;border:0;background:none;cursor:pointer;font:inherit;padding:0}
+button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+#theme,.actions button{font-size:14px;padding:8px 14px;border:1px solid var(--line);border-radius:10px;background:var(--panel)}
+.board{border:1px solid var(--line);background:var(--panel);border-radius:22px;overflow:hidden}
+.field{position:relative;background:radial-gradient(var(--line) .8px,transparent 1px) center/18px 18px;display:grid;place-items:center;height:clamp(280px,43vh,428px)}
+.row{position:absolute;inset:18px 22px auto;color:var(--muted);font:13px Consolas,monospace}
+h1{font-size:32px;letter-spacing:-1px;margin:0;text-align:center;line-height:1.15}
+#message{position:absolute;bottom:18px;color:var(--accent);font-size:14px}
+.bar{background:var(--tray);height:54px;border-top:1px solid var(--line);padding:0 16px;justify-content:end;font-size:13px;gap:16px}
+.bar small{margin-right:auto;color:var(--muted);font-size:13px}
+.bar span{display:flex;align-items:center;gap:6px}
+time{text-align:right;font-size:12px;line-height:1.35}
+.actions{justify-content:center;flex-wrap:wrap;margin:22px auto 16px;gap:8px}
+.actions button:first-child{background:var(--accent);color:var(--bg);font-weight:600}
+p{text-align:center;color:var(--muted);margin:5px;font-size:14px}
+kbd{font:13px Consolas,monospace;border:1px solid var(--line);padding:2px 6px;border-radius:5px;color:var(--ink)}
+.hit{display:grid;place-items:center;width:32px;height:32px;border-radius:7px;transition:background 135ms ease}
+.big{width:192px;height:192px;border-radius:42px}
+.hit svg{display:block;width:100%;pointer-events:none;transition:transform 100ms var(--out)}
+#stage{--out:cubic-bezier(.23,1,.32,1)}
+.hit:active svg{transform:scale(.92)}
+.a,.b,.c,.sun,.art,.mark,.tick,.lip{transform-box:fill-box;transform-origin:center;transition:transform 175ms var(--out),opacity 135ms ease}
+.a{transform:rotate(-12deg)}.b{transform:rotate(11deg)}.c{transform:rotate(-4deg)}
+.mark,.tick{opacity:0}
+@media(hover:hover) and (pointer:fine){
+#stage:has(.hit:hover) .hit{background:var(--line)}
+#stage:has(.hit:hover) .a{transform:translate(-3px,-2px) rotate(-23deg)}
+#stage:has(.hit:hover) .b{transform:translate(3px,-2px) rotate(23deg)}
+#stage:has(.hit:hover) .c{transform:translateY(-2px)}
+#stage:has(.hit:hover) .lip{transform:translateY(1px)}
+#stage:has(.hit:hover) .sun{transform:translate(1px,-1px)}
+#stage:has(.hit:hover) .art{transform:translateY(-1px)}
+.actions button:hover,#theme:hover{filter:brightness(1.16);border-color:var(--accent)}
+}
+.saved .mark,.saved .tick{opacity:1}.saved .art{opacity:0}
+.saved .tick{stroke-dasharray:20;animation:draw 250ms var(--out)}
+.saved .pocket .c{animation:drop 250ms var(--out)}
+.saved .lip{animation:catchIt 175ms 100ms var(--out)}
+.frost{--glass:#e2ebff;--outline:#cee5ff;--base:#465175;--sign:white}
+.day .frost{--glass:#b3bde5;--outline:#545f8b;--base:#7987bb;--sign:#28365e}
+.frost .film,.frost .left,.frost .right,.frost .shine,.frost .chevron{
+ transform-box:fill-box;transform-origin:center;transition:transform 200ms var(--out),opacity 135ms ease
+}
+.frost .left{transform:rotate(-13deg)}
+.frost .right{transform:rotate(12deg)}
+.frost .shine{transform:translateX(-9px)}
+@media(hover:hover) and (pointer:fine){
+ #stage:has(.hit:hover) .frost .film{transform:translateY(-2.6px)}
+ #stage:has(.hit:hover) .frost .left{transform:translate(-1px,-1px) rotate(-19deg)}
+ #stage:has(.hit:hover) .frost .right{transform:translate(1px,-1px) rotate(19deg)}
+ #stage:has(.hit:hover) .frost .shine{transform:translateX(9px)}
+}
+.saved .frost .film{animation:insert 250ms var(--out)}
+.saved .frost .chevron{opacity:0}
+.saved .frost .tick{animation-delay:100ms;animation-fill-mode:backwards}
+.saved .frost .shine{animation:sweep 280ms ease}
+.tide{--rim:#94edff}
+.day .tide{--rim:#137297}
+.tide .print,.tide .back,.tide .ripple{transform-box:fill-box;transform-origin:center;transition:transform 175ms var(--out),opacity 135ms ease}
+.tide .print{transform:rotate(6deg)}
+.tide .back{transform:rotate(-9deg)}
+@media(hover:hover) and (pointer:fine){
+ #stage:has(.hit:hover) .tide .print{transform:translateY(-2.5px) rotate(1deg)}
+ #stage:has(.hit:hover) .tide .back{transform:translate(-1px,-1px) rotate(-15deg)}
+ #stage:has(.hit:hover) .tide .ripple{transform:translateX(1px)}
+}
+.tide .glint{opacity:0}
+.saved .tide .glint{animation:sweep 280ms ease}
+.saved .tide .print{animation:insert 250ms var(--out)}
+.saved .tide .ripple{opacity:0}
+.saved .tide .tick{animation-delay:100ms;animation-fill-mode:backwards}
+@keyframes sweep{from{transform:translateX(-14px)}40%{opacity:.55}to{transform:translateX(17px)}}
+.graphite{--edge:#bbbcc2}
+.day .graphite{--edge:#52535b}
+.graphite .a{transform:rotate(-8deg)}
+.graphite .b{transform:rotate(7deg)}
+.graphite .c{transform:none}
+.graphite .inlay{transition:opacity 135ms ease}
+.saved .graphite .inlay{opacity:0}
+.saved .graphite .c{animation:insert 250ms var(--out)}
+.saved .graphite .tick{animation-delay:100ms;animation-fill-mode:backwards}
+@keyframes insert{from{transform:translateY(-5px);opacity:0}70%{transform:translateY(1px)}}
+@media(hover:hover) and (pointer:fine){
+ #stage:has(.hit:hover) .graphite .a{transform:translate(-1px,-1px) rotate(-13deg)}
+ #stage:has(.hit:hover) .graphite .b{transform:translate(1px,-1px) rotate(12deg)}
+ #stage:has(.hit:hover) .graphite .c{transform:translateY(-2px)}
+}
+.duplicate .hit svg{animation:back 250ms var(--out)}
+.error .hit svg{animation:shake 250ms ease}
+@keyframes draw{from{stroke-dashoffset:20}to{stroke-dashoffset:0}}
+@keyframes drop{from{opacity:0;transform:translateY(-10px) rotate(14deg)}65%{transform:translateY(2px)}}
+@keyframes catchIt{45%{transform:translateY(2px) scale(1.05,.91)}}
+@keyframes back{45%{transform:translateY(-9%)}}
+@keyframes shake{20%,60%{transform:translateX(-5%)}40%,80%{transform:translateX(5%)}}
+#gallery{position:absolute;width:min(380px,94%);padding:18px;background:var(--tray);border:1px solid var(--line);border-radius:16px;box-shadow:0 12px 40px #0004}
+#gallery button{float:right;width:28px;font-size:20px;line-height:1}
+#photos{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:16px}
+#photos svg{border-radius:7px}
+@media(max-width:540px){.bar small,.bar .hide{display:none}.bar{justify-content:center;gap:12px}main{padding-top:16px}.actions button{padding:8px 10px}}
+@media(prefers-reduced-motion:reduce){#stage *{animation:none!important;transition:none!important;transform:none!important}}
+
+.proto-picker {
+  position: fixed;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 2147483647;
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  padding: 4px;
+  border-radius: 999px;
+  background: rgba(10, 10, 10, 0.82);
+  -webkit-backdrop-filter: blur(12px) saturate(1.4);
+  backdrop-filter: blur(12px) saturate(1.4);
+  box-shadow:
+    0 0 0 1px rgba(255, 255, 255, 0.08) inset,
+    0 8px 24px rgba(0, 0, 0, 0.24),
+    0 2px 6px rgba(0, 0, 0, 0.12);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-size: 13px;
+  line-height: 1;
+  -webkit-font-smoothing: antialiased;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.proto-picker-highlight {
+  position: absolute;
+  top: 4px;
+  left: 0;
+  height: 28px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.12);
+}
+
+/* The slide is enabled only after first paint (data-ready), so load doesn't animate. */
+.proto-picker[data-ready] .proto-picker-highlight {
+  transition:
+    transform 250ms cubic-bezier(0.23, 1, 0.32, 1),
+    width 250ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .proto-picker[data-ready] .proto-picker-highlight { transition: none; }
+}
+
+.proto-picker-item {
+  position: relative; /* sits above the highlight */
+  display: flex;
+  align-items: center;
+  height: 28px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: rgba(255, 255, 255, 0.55);
+  font: inherit;
+  cursor: pointer;
+  transition:
+    color 150ms ease-out,
+    transform 160ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .proto-picker-item:hover {
+    color: rgba(255, 255, 255, 0.85);
+  }
+}
+
+.proto-picker-item:active {
+  transform: scale(0.97);
+}
+
+.proto-picker-item:focus-visible {
+  outline: 2px solid rgba(255, 255, 255, 0.4);
+  outline-offset: 2px;
+}
+
+.proto-picker-item[data-active] {
+  color: #fff;
+}
+
+.proto-picker-divider {
+  width: 1px;
+  height: 16px;
+  margin: 0 4px;
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.proto-picker-replay {
+  padding: 0 10px;
+  font-size: 14px;
+}
+
+.proto-picker[data-position="top"] {
+  bottom: auto;
+  top: 24px;
+}
+
+</style><body>
+<main><header>Карман для референсов <button id="theme">Светлая тема</button></header>
+<div id="stage"></div>
+<div class="actions"><button data-act="saved">Вставить кадр</button><button data-act="duplicate">Дубликат</button><button data-act="error">Ошибка</button></div>
+<p>Наведи на значок и нажми <kbd>Ctrl + V</kbd> или кликни, чтобы открыть галерею.</p>
+<p>В демо используются тестовые кадры. Буфер обмена не читается.</p>
+</main>
+
+<nav class="proto-picker" aria-label="Prototype variants">
+  <span class="proto-picker-highlight" aria-hidden="true"></span>
+  <button class="proto-picker-item" data-active aria-current="true">Pocket</button>
+  <button class="proto-picker-item">Graphite</button>
+  <button class="proto-picker-item">Tide</button>
+  <button class="proto-picker-item">Frost</button>
+  <span class="proto-picker-divider" aria-hidden="true"></span>
+  <button class="proto-picker-item proto-picker-replay" aria-label="Replay animation (R)">↻</button>
+</nav>
+
+<script>
+const names=['Pocket','Graphite','Tide','Frost']
+let count=6, timer, last='saved'
+const colors=[['#ffb283','#fe775d','#7a2345'],['#88dcee','#228ab1','#173a76'],['#bcb0ff','#8162cc','#452e78'],['#a3efd9','#1fa688','#125362'],['#ffdc8d','#fc9853','#bb404b'],['#f7abd7','#cb60a6','#692272']]
+function photo(n){
+ const [sky,hill,land]=colors[n%6]
+ return `<svg viewBox="0 0 24 18"><path fill="${sky}" d="M0 0h24v18H0z"/><circle cx="${n%2?7:17}" cy="6" r="3" fill="#fff3cd"/><path fill="${hill}" d="M0 15L9 6l12 12H0"/><path fill="${land}" d="M0 16Q12 16 24 7v11H0"/></svg>`
+}
+function icon(i,n){
+ const paper=(cls,x,y,w,h,fill)=>`<g class="${cls}"><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="2" fill="${fill}" stroke="#fff9" stroke-width=".6"/>${cls=='c'?photo(count).replace('<svg',`<svg x="${x+1}" y="${y+1}" width="${w-2}" height="${h-2}"`):''}</g>`
+ const pocket=`<defs><linearGradient id="p${n}" x2=".25" y2="1"><stop stop-color="#c1b6ff"/><stop offset="1" stop-color="#7953e8"/></linearGradient></defs>
+ <rect x="5" y="11" width="22" height="15" rx="4" fill="#5438a4"/>
+ ${paper('a',7,6,14,14,'#ffc075')}${paper('b',12,6,13,14,'#88dfd7')}${paper('c',8,8,16,12,'white')}
+ <g class="lip"><path d="M5 13h5q1 0 2 1.5t3 1.5h2q2 0 3-1.5t2-1.5h5v9q0 5-5 5H10q-5 0-5-5Z" fill="url(#p${n})" stroke="#dacfff" stroke-width=".7"/><path d="M13 21l3 2 3-2" stroke="white" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></g>`
+ const graphite=`<defs>
+ <linearGradient id="face${n}" x1=".2" y1="0" x2=".55" y2="1">
+ <stop stop-color="#64666e"/><stop offset=".46" stop-color="#40424a"/><stop offset="1" stop-color="#27282e"/></linearGradient>
+ <linearGradient id="gold${n}"><stop stop-color="#c5a475"/><stop offset=".46" stop-color="#fff0cb"/><stop offset="1" stop-color="#d6b17e"/></linearGradient>
+ </defs>
+ <rect x="5" y="11" width="22" height="15" rx="4" fill="#17181c" stroke="var(--edge)" stroke-width=".8"/>
+ <g class="a"><rect x="6.8" y="6" width="16" height="15" rx="2.1" fill="#a2a3ae" stroke="#e2e2e6" stroke-width=".55"/></g>
+ <g class="b"><rect x="9.5" y="5.6" width="15.5" height="15" rx="2.1" fill="url(#gold${n})" stroke="#ffe8be" stroke-width=".5"/></g>
+ <g class="c"><rect x="8" y="7.6" width="16" height="13" rx="1.8" fill="#f8f6f0" stroke="#24242b" stroke-opacity=".24" stroke-width=".5"/>
+ <circle cx="19.7" cy="10.6" r="1.45" fill="#c69a5e"/>
+ <path d="M9 15l4.7-4.9 5.2 5.2v4H9Z" fill="#a4a4a9"/>
+ <path d="M10 17l9-4.6 4 2.2V20H10Z" fill="#686970"/></g>
+ <path d="M5 13h5q1.35 0 2.45 1.4T15 15.8h2q1.45 0 2.55-1.4T22 13h5v9q0 5-5 5H10q-5 0-5-5Z" fill="url(#face${n})" stroke="var(--edge)" stroke-width=".85"/>
+ <path d="M5.2 13h4.8q1.35 0 2.45 1.4T15 15.8h2q1.45 0 2.55-1.4T22 13h4.8" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width=".7"/>
+ <g stroke="url(#gold${n})" fill="none" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round">
+ <path class="inlay" d="M13.5 20.5l2.5 1.8 2.5-1.8"/>
+ <path class="tick" pathLength="20" d="M13 21l2.1 2.1 4.1-4.2"/></g>`
+ const wave='M4.6 13.7C12 10.2 17 20.4 27.4 13v8.4Q27.4 27.5 21.3 27.5H10.7Q4.6 27.5 4.6 21.4Z'
+ const tide=`<defs>
+ <linearGradient id="sky${n}" x2="0" y2="1"><stop stop-color="#ff8577"/><stop offset=".62" stop-color="#ffce91"/></linearGradient>
+ <linearGradient id="sea${n}" x1=".2" y1="0" x2=".65" y2="1"><stop stop-color="#69fff1" stop-opacity=".85"/><stop offset=".44" stop-color="#21bce6" stop-opacity=".88"/><stop offset="1" stop-color="#2454bf"/></linearGradient>
+ <clipPath id="water${n}"><path d="${wave}"/></clipPath>
+ </defs>
+ <rect x="4.6" y="10.8" width="22.8" height="16" rx="4" fill="#103a69" stroke="var(--rim)" stroke-width=".7"/>
+ <g class="back"><rect x="7" y="5.6" width="16" height="15" rx="2.4" fill="#99dedf" stroke="#deffff" stroke-width=".7"/></g>
+ <g class="print"><rect x="9" y="6.8" width="16" height="14.8" rx="2" fill="url(#sky${n})" stroke="#fff5dc" stroke-width="1.15"/>
+ <circle cx="19.8" cy="10.8" r="2.15" fill="#fff5c3"/>
+ <path d="M9.6 14l4.6-3.1 6.4 5 3.8-3.1v7H9.6Z" fill="#b35978"/></g>
+ <g clip-path="url(#water${n})"><path d="${wave}" fill="url(#sea${n})"/>
+ <path d="M4 20Q11 23 19 18T29 17V29H4Z" fill="#1457b9" opacity=".34"/>
+ <path class="glint" fill="white" d="M16 11h4l-6 18h-4Z"/></g>
+ <path d="${wave}" fill="none" stroke="var(--rim)" stroke-width=".85" stroke-linejoin="round"/>
+ <path d="M5 13.7C12 10.2 17 20.4 27 13.3" stroke="#ddfffd" stroke-width=".8" fill="none"/>
+ <g stroke="#f1ffff" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" fill="none">
+ <path class="ripple" d="M12 21.4q2-1.6 4 0t4 0"/>
+ <path class="tick" pathLength="20" d="M13 21l2.2 2.2 4.2-4.2"/></g>`
+ const pane='M4.2 14Q4.2 12 6.2 12H10C13 12 12 15 16 15S19 12 22 12H25.8Q27.8 12 27.8 14V21Q27.8 27.8 21 27.8H11Q4.2 27.8 4.2 21Z'
+ const films=`<g stroke="white" stroke-opacity=".8" stroke-width=".55">
+ <g class="left"><rect x="7" y="6.1" width="13.8" height="16" rx="2.4" fill="#56e4ec"/></g>
+ <g class="right"><rect x="11.4" y="6" width="13.8" height="16" rx="2.4" fill="#ff99b8"/></g>
+ <g class="film"><rect x="9.2" y="7.5" width="13.6" height="16" rx="2.2" fill="url(#dusk${n})"/>
+ <circle cx="18.8" cy="10.9" r="1.75" fill="#fffbed" stroke="none"/>
+ <path d="M9.6 14l3.8-3.1 5 4.6 4-2v7h-12.8Z" stroke="none" fill="#6850d4"/></g>
+ </g>`
+ const frost=`<defs>
+ <linearGradient id="dusk${n}" x1=".2" y1="0" x2=".8" y2="1">
+ <stop stop-color="#f8cffa"/><stop offset=".38" stop-color="#aa91ff"/><stop offset="1" stop-color="#4236ba"/></linearGradient>
+ <linearGradient id="fog${n}" x1="0" y1=".15" x2=".65" y2="1">
+ <stop stop-color="white" stop-opacity=".55"/><stop offset=".22" stop-color="var(--glass)" stop-opacity=".27"/>
+ <stop offset=".7" stop-color="var(--glass)" stop-opacity=".09"/><stop offset="1" stop-color="var(--glass)" stop-opacity=".42"/></linearGradient>
+ <linearGradient id="edge${n}" x2=".65" y2="1">
+ <stop stop-color="white"/><stop offset=".3" stop-color="#e7faff" stop-opacity=".85"/><stop offset=".6" stop-color="#c1cdff" stop-opacity=".12"/><stop offset="1" stop-color="white" stop-opacity=".95"/></linearGradient>
+ <linearGradient id="ray${n}"><stop stop-color="white" stop-opacity="0"/><stop offset=".5" stop-color="white" stop-opacity=".48"/><stop offset="1" stop-color="white" stop-opacity="0"/></linearGradient>
+ <filter id="blur${n}" x="-50%" y="-50%" width="200%" height="200%" color-interpolation-filters="sRGB"><feGaussianBlur stdDeviation="2.1"/></filter>
+ <clipPath id="inside${n}"><path d="${pane}"/></clipPath>
+ <clipPath id="above${n}"><path clip-rule="evenodd" d="M0 0H32V32H0Z ${pane}"/></clipPath>
+ <g id="films${n}" stroke="white" stroke-opacity=".8" stroke-width=".55">
+ <g class="left"><rect x="7" y="6.1" width="13.8" height="16" rx="2.4" fill="#56e4ec"/></g>
+ <g class="right"><rect x="11.4" y="6" width="13.8" height="16" rx="2.4" fill="#ff99b8"/></g>
+ <g class="film"><rect x="9.2" y="7.5" width="13.6" height="16" rx="2.2" fill="url(#dusk${n})"/>
+ <circle cx="18.8" cy="10.9" r="1.75" fill="#fffbed" stroke="none"/>
+ <path d="M9.6 14l3.8-3.1 5 4.6 4-2v7h-12.8Z" stroke="none" fill="#6850d4"/></g>
+ </g></defs>
+ <rect x="4.3" y="10" width="23.4" height="17" rx="5.2" fill="var(--base)" fill-opacity=".4" stroke="var(--outline)" stroke-opacity=".55" stroke-width=".6"/>
+ <g clip-path="url(#above${n})">${films}</g>
+ <g clip-path="url(#inside${n})">
+ <path d="${pane}" fill="var(--base)" opacity=".34"/>
+ <g filter="url(#blur${n})">${films}</g>
+ <path d="${pane}" fill="url(#fog${n})"/>
+ <path class="shine" d="M14 11H24L17 28H7Z" fill="url(#ray${n})"/>
+ <path d="${pane}" fill="none" stroke="url(#edge${n})" stroke-width="2.1" opacity=".55"/>
+ </g>
+ <path d="${pane}" fill="none" stroke="var(--outline)" stroke-opacity=".7" stroke-width=".85"/>
+ <path d="${pane}" fill="none" stroke="url(#edge${n})" stroke-width=".6"/>
+ <path d="M5.2 16V14Q5.2 13 6.3 13H9M26.6 21Q26.6 26.6 21 26.6" fill="none" stroke="#fff" stroke-opacity=".79" stroke-width=".45" stroke-linecap="round"/>
+ <g fill="none" stroke="var(--sign)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+ <path class="chevron" d="M13.3 20.6 16 22.6 18.7 20.6"/>
+ <path class="tick" pathLength="20" d="M12.8 21 15 23.2 19.5 18.7"/></g>`
+return `<button class="hit ${n}" aria-label="Галерея · ${n=='big'?'увеличенный вид':'панель задач'}"><svg aria-hidden="true" class="${names[i].toLowerCase()}" viewBox="0 0 32 32">${[pocket,graphite,tide,frost][i]}${i!==0?'':'<g class="mark"><circle cx="25" cy="24" r="5" fill="#17664b" stroke="#b2ffda"/><path class="tick" d="M22.6 24l1.6 1.6 3.2-3.4" stroke="white" stroke-width="1.4" fill="none" stroke-linecap="round"/></g>'}</svg></button>`
+}
+function render(i){
+ clearTimeout(timer)
+ stage.className=''
+ return `<div class="board"><div class="field"><div class="row"><span>0${i+1} / 0${names.length}</span><span>×6</span></div>
+ <div><h1>${names[i]}</h1>${icon(i,'big')}</div><output id="message" aria-live="polite"></output>
+ <div id="gallery" hidden><button aria-label="Закрыть">×</button><strong>Последние кадры</strong><div id="photos"></div></div></div>
+ <div class="bar"><small>Панель задач · 1:1</small>${icon(i,'small')}
+ <span><svg width="15" height="20" fill="none" stroke="currentColor"><rect x="1" y="1" width="13" height="18" rx="6"/><path d="M7.5 1v6"/></svg>42%</span>
+ <svg class="hide" width="22" height="16" stroke="currentColor" fill="none"><rect x="1" y="2" width="20" height="12" rx="2"/><path stroke-dasharray="1.5 1.5" d="M4 5h15M4 8h15"/><path d="M7 11h8"/></svg>
+ <span>⌃</span><span>РУС</span><svg width="20" height="16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M1 5Q10 -2 19 5M4 8Q10 3 16 8M7 11Q10 8 13 11M9 14h2"/></svg><time>19:28<br>12.12.2026</time></div></div>`
+}
+const variants=names.map((_,i)=>()=>render(i))
+const get=id=>document.getElementById(id)
+function act(type){
+ if(!get('gallery'))return
+ last=type
+ get('gallery').hidden=true
+ clearTimeout(timer)
+ stage.className=''
+ if(type=='saved'){
+ count++
+ stage.querySelectorAll('.c svg').forEach(el=>el.innerHTML=photo(count).replace(/^<svg[^>]*>|<\/svg>$/g,''))
+ }
+ void stage.offsetWidth
+ stage.className=type
+ get('message').textContent={saved:'Сохранено · '+count,duplicate:'Этот кадр уже в галерее',error:'В буфере нет изображения'}[type]
+ timer=setTimeout(()=>{stage.className='';get('message').textContent=''},1450)
+}
+document.addEventListener('click',e=>{
+ let button=e.target.closest('button')
+ if(!button)return
+ if(button.dataset.act)act(button.dataset.act)
+ if(button.id==='theme')button.textContent=document.body.classList.toggle('day')?'Тёмная тема':'Светлая тема'
+ if(button.closest('#gallery')||button.matches('.hit')){
+ get('gallery').hidden=!get('gallery').hidden
+ get('photos').innerHTML=Array.from({length:6},(_,j)=>photo(count-j)).join('')
+ }
+})
+const targetActive=()=>document.querySelector('.hit:hover,.hit:focus-visible')
+document.addEventListener('paste',e=>{
+ if(targetActive()){e.preventDefault();act('saved')}
+})
+document.addEventListener('keydown',e=>{
+ if(e.key==='Escape'&&get('gallery'))get('gallery').hidden=true
+ if(e.ctrlKey&&e.code==='KeyV'&&targetActive()){
+ e.preventDefault()
+ if(!e.repeat)act('saved')
+ }
+})
+
+// `variants` is an array of render functions, one per variant, in picker order.
+const stage = document.getElementById('stage');
+const picker = document.querySelector('.proto-picker');
+const highlight = picker.querySelector('.proto-picker-highlight');
+const items = [...picker.querySelectorAll('.proto-picker-item:not(.proto-picker-replay)')];
+const replay = picker.querySelector('.proto-picker-replay');
+let current = 0;
+
+function moveHighlight() {
+  const el = items[current];
+  highlight.style.width = el.offsetWidth + 'px';
+  highlight.style.transform = `translateX(${el.offsetLeft}px)`;
+}
+
+function mount(i) {
+  stage.innerHTML = '';
+  // Clear first, render next frame, so entrance animations re-run.
+  requestAnimationFrame(() => { stage.innerHTML = variants[i](); });
+}
+
+function setActive(i) {
+  if (i < 0 || i >= variants.length) return;
+  current = i;
+  items.forEach((el, j) => {
+    el.toggleAttribute('data-active', j === i);
+    if (j === i) el.setAttribute('aria-current', 'true');
+    else el.removeAttribute('aria-current');
+  });
+  moveHighlight();
+  const url = new URL(location);
+  url.searchParams.set('v', i + 1);
+  try { history.replaceState(null, '', url); } catch { /* local file URL restrictions */ }
+  mount(i);
+}
+
+items.forEach((el, i) => el.addEventListener('click', () => setActive(i)));
+replay?.addEventListener('click', () => mount(current));
+window.addEventListener('resize', moveHighlight);
+
+document.addEventListener('keydown', (e) => {
+  if (/^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName) || e.target.isContentEditable) return;
+  if (e.metaKey || e.ctrlKey || e.altKey) return;
+  const num = parseInt(e.key, 10);
+  if (num >= 1 && num <= variants.length) setActive(num - 1);
+  else if (e.key === 'ArrowRight') setActive((current + 1) % variants.length);
+  else if (e.key === 'ArrowLeft') setActive((current - 1 + variants.length) % variants.length);
+  else if (e.key === 'r' || e.key === 'R') mount(current);
+});
+
+const requested = parseInt(new URLSearchParams(location.search).get('v'), 10);
+setActive(requested >= 1 && requested <= variants.length ? requested - 1 : 0);
+// Enable the slide only after first paint, so load doesn't animate.
+requestAnimationFrame(() => requestAnimationFrame(() => picker.setAttribute('data-ready', '')));
+
+function repeatAction(){requestAnimationFrame(()=>act(last))}
+replay.addEventListener('click',repeatAction)
+document.addEventListener('keydown',e=>{
+ if(e.ctrlKey||e.altKey||e.metaKey)return
+ if(e.key==='r'||e.key==='R')repeatAction()
+ else if(e.code==='KeyR'){mount(current);repeatAction()}
+})
+</script></body></html>

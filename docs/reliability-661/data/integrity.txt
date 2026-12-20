@@ -1,0 +1,27 @@
+PASS: clean export excludes trash
+PASS: restart isolates bad JSON and missing original
+PASS: silent export refuses partial replacement and cleans up
+PASS: declining keeps old ZIP byte for byte
+PASS: confirmation publishes a separate ZIP
+PASS: partial copy excludes damaged files and trash
+PASS: partial manifest identifies all omissions
+PASS: analysis falls back to original
+PASS: taskbar repairs corrupt portrait at full thumbnail size
+PASS: missing preview rebuilt
+PASS: three repairs without extra records
+PASS: replaced metadata and overwritten PNG retained byte for byte
+PASS: metadata preserved after restart
+PASS: healthy duplicates unchanged
+PASS: repair keeps trash state
+PASS: loaded metadata reused if disk JSON fails during session
+PASS: concurrent repairs serialize
+PASS: locked source protects earlier ZIP
+PASS: locked original is never replaced
+PASS: locked destination leaves no staged file
+PASS: restored ZIP matches all eight hashes
+PASS: purge preflights every file
+PASS: purge handles only known temporary names
+PASS: export detects new broken directory since launch
+PASS: empty library never replaces an existing backup
+PASS: no ZIP if all records are damaged
+PASS: non-ZIP destination rejected

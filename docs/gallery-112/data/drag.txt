@@ -1,0 +1,22 @@
+PASS: Pointer available
+PASS: BrandName is visible
+PASS: Pointer idle
+PASS: Test pointer positioning
+PASS: Pointer reached intended location
+PASS: Test window receives mouse input
+PASS: Pointer on test header
+PASS: Window drag preserves size and query via BrandName
+PASS: CollectionTitle is visible
+PASS: Pointer idle
+PASS: Test pointer positioning
+PASS: Pointer reached intended location
+PASS: Test window receives mouse input
+PASS: Pointer on test header
+PASS: Window drag preserves size and query via CollectionTitle
+PASS: CompactGrip is visible
+PASS: Pointer idle
+PASS: Test pointer positioning
+PASS: Pointer reached intended location
+PASS: Test window receives mouse input
+PASS: Pointer on test header
+PASS: Window drag preserves size and query via CompactGrip

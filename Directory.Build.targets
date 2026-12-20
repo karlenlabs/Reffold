@@ -1,0 +1,7 @@
+<Project>
+  <!-- The WPF test harnesses compile the app sources directly, with different assembly names. -->
+  <ItemGroup Condition="'$(UseWPF)' == 'true'">
+    <EmbeddedResource Include="$(MSBuildThisFileDirectory)src/ReferencePocket/Icons/*.png"
+                      LogicalName="Reffold.Icons.%(Filename)%(Extension)" />
+  </ItemGroup>
+</Project>

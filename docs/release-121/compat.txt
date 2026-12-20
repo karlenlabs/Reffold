@@ -1,0 +1,22 @@
+Building with SDK 8.0.426
+
+Сборка успешно завершена.
+    Предупреждений: 0
+    Ошибок: 0
+
+Прошло времени 00:00:04.37
+Building with SDK 10.0.405
+
+Сборка успешно завершена.
+    Предупреждений: 0
+    Ошибок: 0
+
+Прошло времени 00:00:02.96
+seed on .NET 8.0.32
+PASS created 32 records including 4 in trash
+upgrade on .NET 10.0.16
+PASS working: 32 entries, metadata, originals, previews, search, duplicate IDs and file bytes
+PASS exported: 28 entries, metadata, originals, previews, search, duplicate IDs and file bytes
+rollback on .NET 8.0.32
+PASS working: 33 entries, metadata, originals, previews, search, duplicate IDs and file bytes
+PASS exported: 28 entries, metadata, originals, previews, search, duplicate IDs and file bytes

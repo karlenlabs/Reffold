@@ -1,0 +1,21 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows10.0.26100.0</TargetFramework>
+    <SupportedOSPlatformVersion>10.0.19041.0</SupportedOSPlatformVersion>
+    <UseWPF>true</UseWPF>
+    <Nullable>enable</Nullable>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <ApplicationIcon>Icons/Reffold.ico</ApplicationIcon>
+    <AssemblyName>Reffold</AssemblyName>
+    <AssemblyTitle>Reffold</AssemblyTitle>
+    <Product>Reffold</Product>
+    <Version>1.3.0</Version>
+    <RootNamespace>ReferencePocket</RootNamespace>
+    <DebugType>embedded</DebugType>
+    <!-- Map assemblies from the portable EXE instead of retaining decompressed copies. -->
+    <EnableCompressionInSingleFile>false</EnableCompressionInSingleFile>
+    <!-- Keep Russian WPF resources and neutral fallback. Windows OCR uses OS language packs. -->
+    <SatelliteResourceLanguages>ru</SatelliteResourceLanguages>
+  </PropertyGroup>
+</Project>

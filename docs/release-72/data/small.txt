@@ -1,0 +1,27 @@
+{"TaskbarOwner":"explorer","Bar":"0,1380,2560,1440","Tray":"2010,1380,2560,1440"}
+{"TaskbarOwner":"explorer","InsideTaskbar":true,"ChildOfTaskbar":true,"IconSize":"40 x 40","BatteryHubPresent":true,"CenterReceivesMouse":true}
+strip ms 1968
+{"phase":"idle","sampleMs":5014,"cpuMs":46.88,"wsMiB":76.9,"privateMiB":41.7,"handles":475}
+visible ms 528
+{"phase":"first open","sampleMs":1255,"cpuMs":906.25,"wsMiB":174.8,"privateMiB":137.9,"handles":761}
+Gallery count 8 кадров
+Viewer 1 / 8
+{"control":"PickerButton","name":"Пипетка (I)","help":"Пипетка (I)","keyboard":true}
+{"control":"TextButton","name":"Извлечь текст (T)","help":"Извлечь текст (T)","keyboard":true}
+{"control":"ActualSize","name":"Исходный размер","help":"Исходный размер (1)","keyboard":true}
+{"control":"ZoomIn","name":"Увеличить (+)","help":"Увеличить (+)","keyboard":true}
+{"control":"Back","name":"Назад к галерее","help":"Назад к галерее","keyboard":true}
+{"control":"InfoToggle","name":"Скрыть сведения","help":"Скрыть сведения","keyboard":true}
+{"control":"ExpandToggle","name":"Развернуть просмотр (F11)","help":"Развернуть просмотр (F11)","keyboard":true}
+{"control":"NextFrame","name":"Следующий кадр (→)","help":"Следующий кадр (→)","keyboard":true}
+{"phase":"view","sampleMs":808,"cpuMs":468.75,"wsMiB":224.8,"privateMiB":192.2,"handles":805}
+{"phase":"hidden","sampleMs":3005,"cpuMs":171.88,"wsMiB":225.0,"privateMiB":191.4,"handles":805}
+visible ms 8
+{"phase":"hidden after 1 cycle","sampleMs":12013,"cpuMs":62.5,"wsMiB":159.8,"privateMiB":130.2,"handles":797}
+{"phase":"idle 35s","sampleMs":21008,"cpuMs":31.25,"wsMiB":160.1,"privateMiB":130.5,"handles":787}
+{"phase":"idle 45s","sampleMs":10008,"cpuMs":0.0,"wsMiB":160.1,"privateMiB":130.4,"handles":784}
+visible ms 24
+After idle 8 кадров
+After idle viewer 1 / 8
+{"phase":"second idle","sampleMs":18013,"cpuMs":31.25,"wsMiB":160.7,"privateMiB":126.7,"handles":784}
+{"CleanExit":0,"TestLibrary":"work\\release72\\sample-d7f9b8e6"}

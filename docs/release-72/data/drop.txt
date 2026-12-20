@@ -1,0 +1,47 @@
+{"TaskbarOwner":"explorer","Bar":"0,1380,2560,1440","Tray":"2010,1380,2560,1440"}
+Phase drag
+{"TaskbarOwner":"explorer","InsideTaskbar":true,"ChildOfTaskbar":true,"IconSize":"40 x 40","BatteryHubPresent":true,"CenterReceivesMouse":true}
+PASS: isolated test EXE process
+PASS: strip bounds
+PASS: synthetic card is visible
+PASS: cursor position
+PASS: position over card
+PASS: cursor on test card, no keys
+PASS: mouse down
+PASS: test card captured mouse
+query Continue LeftMouseButton
+feedback Copy
+feedback None
+query Continue LeftMouseButton
+feedback None
+query Continue LeftMouseButton
+feedback None
+query Continue LeftMouseButton
+feedback None
+query Continue LeftMouseButton
+feedback None
+query Continue LeftMouseButton
+feedback None
+query Continue LeftMouseButton
+feedback Copy
+feedback Copy
+query Continue LeftMouseButton
+feedback Copy
+query Continue LeftMouseButton
+feedback Copy
+query Continue LeftMouseButton
+feedback Copy
+query Continue LeftMouseButton
+feedback Copy
+query Continue LeftMouseButton
+feedback Copy
+query Continue LeftMouseButton
+feedback Copy
+query Continue LeftMouseButton
+feedback Copy
+query Continue LeftMouseButton
+feedback Copy
+query Continue None
+PASS: gallery released drag and stayed on grid
+PASS: cross-process PNG from test gallery to packaged Reffold, SHA256 matches source
+PASS: clean exit

@@ -1,0 +1,28 @@
+PASS: eight original PNG hashes match
+EXE SHA256 B890B72C0AD97D1AE07C273B0F2166F3DB3F6D60C3A3B8961EAEAD0E3C5844C4
+PASS: Reffold product name and file description
+{"TaskbarOwner":"explorer","Bar":"0,1380,2560,1440","Tray":"2050,1380,2560,1440"}
+Phase edit
+Visible taskbar icon in 583 ms
+{"TaskbarOwner":"explorer","InsideTaskbar":true,"ChildOfTaskbar":true,"IconSize":"40 x 40","BatteryHubPresent":true,"CenterReceivesMouse":true}
+PASS: Reffold gallery title
+PASS: taskbar hit test, gap=15, gallery=1382x1104 inside work area at 120 DPI
+PASS: taskbar hit test, gap=12, gallery=1036x825 inside work area at 96 DPI
+PASS: taskbar hit test, gap=15, gallery=1382x1104 inside work area at 120 DPI
+PASS: gallery count 8
+PASS: gallery count 7
+PASS: gallery count 8
+PASS: trash and undo
+PASS: clean exit
+Phase restart
+Visible taskbar icon in 415 ms
+{"TaskbarOwner":"explorer","InsideTaskbar":true,"ChildOfTaskbar":true,"IconSize":"40 x 40","BatteryHubPresent":true,"CenterReceivesMouse":true}
+PASS: Reffold gallery title
+PASS: taskbar hit test, gap=15, gallery=1382x1104 inside work area at 120 DPI
+PASS: taskbar hit test, gap=12, gallery=1036x825 inside work area at 96 DPI
+PASS: taskbar hit test, gap=15, gallery=1382x1104 inside work area at 120 DPI
+PASS: gallery count 8
+PASS: gallery count 1
+PASS: saved note, tag and source found after process restart
+PASS: clean exit
+PASS: eight original PNG hashes match

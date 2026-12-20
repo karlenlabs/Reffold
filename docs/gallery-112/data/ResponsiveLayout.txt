@@ -1,0 +1,23 @@
+work\layout-test-2d2dc29d91cc4de8a9da1f9526bfcd89
+Pocket 460x360 viewport=219,2 search=248 gap=0
+Pocket 635x540 viewport=255,2 search=402,4 gap=0
+Pocket 1060x540 viewport=383,2 search=313,6 gap=15,999999999999929
+PASS: 36 sizes for Pocket
+PASS: Pocket menu surfaces, shortcuts, Reffold name and drag zones
+Graphite 460x360 viewport=219,2 search=248 gap=0
+Graphite 635x540 viewport=255,2 search=402,4 gap=0
+Graphite 1060x540 viewport=383,2 search=313,6 gap=15,999999999999929
+PASS: 36 sizes for Graphite
+PASS: Graphite menu surfaces, shortcuts, Reffold name and drag zones
+Frost 460x360 viewport=219,2 search=248 gap=0
+Frost 635x540 viewport=255,2 search=402,4 gap=0
+Frost 1060x540 viewport=383,2 search=313,6 gap=15,999999999999929
+PASS: 36 sizes for Frost
+PASS: Frost menu surfaces, shortcuts, Reffold name and drag zones
+Aurora 460x360 viewport=219,2 search=248 gap=0
+Aurora 635x540 viewport=255,2 search=402,4 gap=0
+Aurora 1060x540 viewport=383,2 search=313,6 gap=15,999999999999929
+PASS: 36 sizes for Aurora
+PASS: Aurora menu surfaces, shortcuts, Reffold name and drag zones
+PASS: filters, viewer, resizing, trash and selection
+PASS: import details, keyboard and reopening

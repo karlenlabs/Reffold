@@ -1,0 +1,16 @@
+PASS: isolated Win32 taskbar fixture
+PASS: Fixture contains 32 records
+PASS: Packaged EXE owns visible test strip
+PASS: Click delivered to test strip
+PASS: Branded gallery opens from test strip
+PASS: Gallery fits test work area
+PASS: Gallery collapses
+PASS: Packaged EXE owns visible test strip
+PASS: Click delivered to test strip
+PASS: Branded gallery opens from test strip
+PASS: Gallery fits test work area
+PASS: Gallery collapses
+PASS: idle worker persisted all 32 legacy hashes
+PASS: Packaged EXE clean exit
+PASS: 64 PNGs byte-identical, hashes verified and original fields preserved in 32 descriptions
+PASS: 32 backup files match the corresponding primary files

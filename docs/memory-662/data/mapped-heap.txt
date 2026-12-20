@@ -1,0 +1,6 @@
+hidden ws=225 priv=196 used=35 committed=43 handles=791
+collected ws=157 priv=128 used=4 committed=4 handles=791
+closed ws=157 priv=130 used=4 committed=4 handles=768
+alive=True ws=157 priv=130 used=4 committed=4 handles=765
+hidden ws=189 priv=130 used=9 committed=11 handles=789
+collected ws=174 priv=115 used=5 committed=5 handles=792

@@ -1,0 +1,9 @@
+Reffold.exe 1.2.1 NotSigned
+Matched SHA-256 Reffold.exe 159403280 bytes
+Matched SHA-256 Reffold-1.2.1-win-x64.zip 65705535 bytes
+Optional/Reffold-Setup-1.2.1-x64.exe 1.2.1 NotSigned
+Matched SHA-256 Optional/Reffold-Setup-1.2.1-x64.exe 50676485 bytes
+Matched SHA-256 START.txt 6242 bytes
+Standalone matches the single ZIP payload
+40 earlier artifacts verified, including old dist EXE and manifest in backup
+Existing release protected from overwrite

@@ -1,0 +1,14 @@
+PASS: isolated Win32 taskbar fixture
+PASS: Packaged EXE owns visible test strip
+PASS: Click delivered to test strip
+PASS: Branded gallery opens from test strip
+PASS: Gallery fits test work area
+PASS: Gallery collapses
+PASS: Packaged EXE owns visible test strip
+PASS: Click delivered to test strip
+PASS: Branded gallery opens from test strip
+PASS: Gallery fits test work area
+PASS: Gallery collapses
+PASS: Packaged EXE clean exit
+PASS: Packaged EXE diagnoses corrupt metadata in isolated log
+PASS: Private text, paths and IDs omitted, unreadable record retained

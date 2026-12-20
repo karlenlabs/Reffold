@@ -1,0 +1,588 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Карман · Быстрый просмотр</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;color:#fff;background:#12132d;font:14px/1.45 "Segoe UI",sans-serif;--out:cubic-bezier(.23,1,.32,1);--line:#ffffff26;--ink:white;--muted:#c0bed0;--base:#1a1924f7;--tray:#171625ed}
+body.day{--line:#24234b24;--ink:#191932;--muted:#5a5974;--base:#f9f9fff7;--tray:#eeeef9ed}
+button{color:inherit;border:0;background:none;cursor:pointer;font:inherit;padding:0;display:grid;place-items:center}
+button:focus-visible{outline:2px solid #9dbfff;outline-offset:2px}
+svg{display:block}
+#stage{min-height:max(100svh,510px);position:relative;overflow:hidden;isolation:isolate}
+.wall{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
+.day .wall{filter:hue-rotate(-18deg) brightness(1.38) saturate(.8)}
+.intro{position:absolute;top:clamp(82px,14vh,165px);width:100%;padding:0 12px;text-align:center;text-shadow:0 2px 10px #0f133960}
+h1{font-size:clamp(25px,6vw,36px);letter-spacing:-.04em;margin:0;font-weight:600}
+p{margin:8px auto;color:#e3e3fb;font-size:14px}
+#theme{position:absolute;right:18px;top:25px;border:1px solid #ffffff3d;border-radius:50%;width:34px;height:34px;background:#14112a40}
+#theme svg,.nav svg,.mini svg{width:17px;height:17px}
+#theme:hover,.nav:hover,.mini:hover{background:#9696b44d}
+#demo[hidden]{display:none}
+#demo{margin:18px auto 0;border:1px solid #ffffff30;background:#17133466;border-radius:32px;display:inline-flex;align-items:center;padding:5px 13px 5px 6px;gap:9px;font-size:12px;max-width:95%}
+#demo svg{width:40px;border-radius:12px}
+#demo button{width:20px;height:20px;border-radius:50%;background:#ffffff1a}
+#demo button svg{width:13px}
+.bar{position:absolute;bottom:0;width:100%;height:52px;color:var(--ink);background:var(--tray);backdrop-filter:blur(20px);border-top:1px solid var(--line);font-size:12px}
+.devices,.apps{position:absolute;top:0;height:100%;display:flex;gap:12px;align-items:center}
+.devices{left:calc(50% + 28px)}
+.devices span{display:flex;align-items:center;gap:6px}
+time{text-align:right;line-height:1.28}
+.apps{right:calc(50% + 76px);gap:20px}
+.apps svg{width:22px;height:22px}
+.hit{width:32px;height:32px;position:absolute;bottom:10px;left:calc(50% - 16px);border-radius:7px;transition:background 135ms ease}
+.hit svg{width:100%;pointer-events:none;transition:transform 100ms var(--out)}
+.hit:active svg{transform:scale(.92)}
+.open .hit,.hit:hover{background:var(--line)}
+.tick{opacity:0}
+.frost{--glass:#e2ebff;--outline:#cee5ff;--base:#465175;--sign:white}
+.day .frost{--glass:#b3bde5;--outline:#545f8b;--base:#7987bb;--sign:#28365e}
+.frost .film,.frost .left,.frost .right,.frost .shine,.frost .chevron{
+ transform-box:fill-box;transform-origin:center;transition:transform 200ms var(--out),opacity 135ms ease
+}
+.frost .left{transform:rotate(-13deg)}
+.frost .right{transform:rotate(12deg)}
+.frost .shine{transform:translateX(-9px)}
+@media(hover:hover) and (pointer:fine){
+ #stage:has(.hit:hover) .frost .film{transform:translateY(-2.6px)}
+ #stage:has(.hit:hover) .frost .left{transform:translate(-1px,-1px) rotate(-19deg)}
+ #stage:has(.hit:hover) .frost .right{transform:translate(1px,-1px) rotate(19deg)}
+ #stage:has(.hit:hover) .frost .shine{transform:translateX(9px)}
+}
+.saved .frost .film{animation:insert 250ms var(--out)}
+.saved .frost .chevron{opacity:0}
+.saved .frost .tick{animation-delay:100ms;animation-fill-mode:backwards}
+.saved .frost .shine{animation:sweep 280ms ease}
+
+@keyframes sweep{from{transform:translateX(-14px)}40%{opacity:.55}to{transform:translateX(17px)}}
+@keyframes insert{from{transform:translateY(-5px);opacity:0}70%{transform:translateY(1px)}}
+@keyframes draw{from{stroke-dashoffset:20}to{stroke-dashoffset:0}}
+.saved .tick{opacity:1;stroke-dasharray:20;animation:draw 250ms var(--out)}
+#bridge{position:absolute;left:50%;bottom:41px;transform:translateX(-50%);padding-bottom:21px;visibility:hidden;transition:visibility 0s 150ms}
+.open #bridge{visibility:visible;transition-delay:0s}
+.panel{width:min(458px,calc(100vw - 24px));background:var(--base);color:var(--ink);border:1px solid var(--line);border-radius:16px;box-shadow:0 16px 42px #07062155,0 2px 6px #0001;transform-origin:50% 100%;transform:translateY(7px) scale(.96);opacity:0;transition:opacity 135ms ease,transform 150ms var(--out);overflow:hidden}
+.open .panel{opacity:1;transform:none;transition-duration:175ms}
+.top,.bottom{display:flex;align-items:center;gap:6px;padding:10px 13px}
+.top strong{font-weight:600;font-size:14px;margin-right:auto}
+.position{color:var(--muted);font-size:12px;font-variant-numeric:tabular-nums;margin-right:4px}
+.nav,.mini{width:28px;height:28px;border-radius:8px}
+.bottom{font-size:12px;color:var(--muted);justify-content:space-between;gap:4px;min-height:40px}
+.bottom button{display:flex;gap:4px;color:var(--ink);border-radius:5px;font-weight:500;white-space:nowrap}
+.bottom button:hover{text-decoration:underline}
+.bottom svg{width:14px;height:14px}
+#feedback{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;padding:0 12px}
+.tile{border-radius:9px;overflow:hidden;position:relative;transition:transform 160ms var(--out);background:#33334b;isolation:isolate}
+.tile>svg{width:100%;height:100%;pointer-events:none}
+.tile:after{content:'';position:absolute;inset:0;box-shadow:inset 0 0 0 1px #ffffff20;border-radius:inherit;pointer-events:none}
+.tile .badge{position:absolute;right:5px;bottom:5px;opacity:0;background:#100f1ecf;border-radius:7px;padding:5px;color:white;transition:opacity 135ms ease}
+.badge svg{width:15px;height:15px}
+.tile.done .badge{opacity:1;background:#096453}
+@media(hover:hover) and (pointer:fine){
+.tile:hover .badge,.tile:focus-visible .badge{opacity:1}
+.tile:hover{transform:translateY(-2px)}
+.tile:hover:after{box-shadow:inset 0 0 0 1.5px #fffd}
+}
+.tile:active{transform:scale(.96)}
+.grid{width:min(404px,calc(100vw - 24px));border-radius:12px}
+.grid .tiles,.gallery .tiles{grid-template-columns:repeat(3,1fr)}
+.grid .tile{border-radius:6px}
+.grid .bottom{border-top:1px solid var(--line);margin-top:12px}
+.glass{width:min(376px,calc(100vw - 24px));border-radius:27px;background:linear-gradient(125deg,#ffffff33,#ffffff09 48%,#ddceff28),#1712334d;color:white;--ink:white;--muted:#ffffffdc;backdrop-filter:blur(22px) saturate(155%);border:1px solid #ffffff73;box-shadow:inset 0 1.5px 1px #ffffff77,inset 1px 0 2px #ffffff32,inset 0 -2px 2px #cddaff4d,0 20px 46px #0b092f77}
+.glass .top,.glass .bottom{padding:13px 18px}
+.glass{background:linear-gradient(125deg,#ffffff33,#ffffff06 43%,#e0dbff24),#15123140;backdrop-filter:blur(14px) saturate(170%);text-shadow:0 1px 5px #09063288}
+.glass::before{content:'';position:absolute;inset:0;pointer-events:none;border-radius:inherit;box-shadow:inset 0 0 6px #ebebff50,inset 0 1px 0 #ffffffcf;z-index:1}
+.glass::after{content:'';position:absolute;pointer-events:none;inset:0;border-radius:inherit;background:linear-gradient(135deg,#fff9,transparent 11% 72%,#ffffff66);mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);mask-composite:exclude;padding:2px}
+.day .glass{background:linear-gradient(115deg,#ffffffe0,#f6f7ff99 52%,#fff9);--ink:#131433;--muted:#242442;color:var(--ink);text-shadow:none}
+.day .glass .nav{background:#ffffff70}
+.day .glass .nav:hover{background:#fff}
+.glass .tile{text-shadow:none}
+.glass .nav{border-radius:50%;background:#ffffff18;box-shadow:inset 0 0 0 1px #ffffff33}
+.glass .nav:hover{background:#ffffff40}
+.glass .tiles{display:flex;gap:10px;padding:0;justify-content:center;align-items:center;overflow:hidden}
+.glass .tile{flex:0 0 72%;border-radius:16px;box-shadow:0 6px 12px #14172e33}
+.glass .tile.side{flex-basis:62%;opacity:.68}
+.glass .side:hover{opacity:.94}
+.glass .side .badge{display:none}
+.glass .tile:hover{transform:none}
+.glass.ribbon{width:min(480px,calc(100vw - 20px));border-radius:24px;padding:8px 11px 11px;backdrop-filter:blur(19px) saturate(175%);isolation:isolate}
+.ribbon .tools{display:flex;align-items:center;gap:6px;padding:0 2px 9px;font-size:12px}
+.ribbon .position{margin:0;min-width:36px;text-align:center;color:inherit}
+.ribbon #feedback{margin:0 auto 0 6px;font-weight:500;pointer-events:none}
+.ribbon #all{border-radius:16px;display:flex;gap:5px;height:28px;padding:0 10px 0 12px;background:#ffffff20;box-shadow:inset 0 0 0 1px #ffffff42;font-weight:600}
+.ribbon #all svg{width:13px;height:13px}
+.day .ribbon #all{background:#ffffff80}
+.ribbon #all:hover{background:#ffffff49}
+.ribbon .tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;overflow:visible;position:relative}
+.ribbon .tile{border-radius:13px;aspect-ratio:360/236;box-shadow:0 3px 8px #10133e36;width:100%;transition:transform 175ms var(--out)}
+.ribbon .tile:after{box-shadow:inset 0 0 0 1px #ffffff50}
+.ribbon .tile .badge{border-radius:50%;background:#101125b8;backdrop-filter:blur(8px);box-shadow:inset 0 0 0 1px #ffffff50}
+.ribbon .tile.done .badge{opacity:1;background:#087459}
+.ribbon .tile.outgoing{position:absolute;top:0;width:calc((100% - 21px)/4);pointer-events:none}
+@media(hover:hover) and (pointer:fine){
+ .ribbon .tile:hover{transform:translateY(-3px) scale(1.035);z-index:1}
+ .ribbon .tile:hover:after{box-shadow:inset 0 0 0 1.5px #fffe}
+}
+.ribbon .tile:active{transform:scale(.96)}
+@media(max-width:385px){
+ .ribbon .tools{gap:3px}
+ .ribbon #feedback{font-size:11px;margin-left:2px}
+ .ribbon #all{padding:0 7px}
+ .ribbon #all svg{display:none}
+ .ribbon .tile{border-radius:9px}
+}
+.gallery{width:min(470px,calc(100vw - 24px));max-height:calc(100svh - 140px);overflow:auto}
+.gallery .tiles{padding:3px 12px}
+.gallery .top{position:sticky;top:0;z-index:2;background:var(--base)}
+.cue{position:absolute;bottom:78px;text-align:center;width:100%;font-size:14px;pointer-events:none;transition:opacity 135ms ease}
+.cue span{display:inline-block;background:#111530a6;backdrop-filter:blur(9px);border:1px solid #ffffff30;padding:9px 16px;border-radius:12px}
+.cue svg{width:20px;margin:9px auto 0}
+.open .cue{opacity:0}
+@media(max-width:540px){.apps{right:calc(50% + 48px);gap:15px}.devices{gap:9px}.devices .lang{display:none}}
+@media(max-width:440px){.apps svg:last-child,.devices .wifi{display:none}.devices{gap:7px}#theme{right:8px;top:76px}.intro{top:116px}}
+@media(max-width:355px){.devices time,.apps svg:nth-child(3){display:none}.bottom{font-size:11px}}
+@media(max-height:670px){.intro{top:76px}.open .intro{visibility:hidden}.grid .tile,.gallery .tile{max-height:72px}.glass .tile{max-height:140px}}
+@media(prefers-reduced-motion:reduce){#stage *{transition:none!important;animation:none!important}.tile,.panel,.hit svg,.frost g,.frost .shine{transform:none!important}}
+.proto-picker {
+  position: fixed;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 2147483647;
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  padding: 4px;
+  border-radius: 999px;
+  background: rgba(10, 10, 10, 0.82);
+  -webkit-backdrop-filter: blur(12px) saturate(1.4);
+  backdrop-filter: blur(12px) saturate(1.4);
+  box-shadow:
+    0 0 0 1px rgba(255, 255, 255, 0.08) inset,
+    0 8px 24px rgba(0, 0, 0, 0.24),
+    0 2px 6px rgba(0, 0, 0, 0.12);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-size: 13px;
+  line-height: 1;
+  -webkit-font-smoothing: antialiased;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.proto-picker-highlight {
+  position: absolute;
+  top: 4px;
+  left: 0;
+  height: 28px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.12);
+}
+
+/* The slide is enabled only after first paint (data-ready), so load doesn't animate. */
+.proto-picker[data-ready] .proto-picker-highlight {
+  transition:
+    transform 250ms cubic-bezier(0.23, 1, 0.32, 1),
+    width 250ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .proto-picker[data-ready] .proto-picker-highlight { transition: none; }
+}
+
+.proto-picker-item {
+  position: relative; /* sits above the highlight */
+  display: flex;
+  align-items: center;
+  height: 28px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: rgba(255, 255, 255, 0.55);
+  font: inherit;
+  cursor: pointer;
+  transition:
+    color 150ms ease-out,
+    transform 160ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .proto-picker-item:hover {
+    color: rgba(255, 255, 255, 0.85);
+  }
+}
+
+.proto-picker-item:active {
+  transform: scale(0.97);
+}
+
+.proto-picker-item:focus-visible {
+  outline: 2px solid rgba(255, 255, 255, 0.4);
+  outline-offset: 2px;
+}
+
+.proto-picker-item[data-active] {
+  color: #fff;
+}
+
+.proto-picker-divider {
+  width: 1px;
+  height: 16px;
+  margin: 0 4px;
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.proto-picker-replay {
+  padding: 0 10px;
+  font-size: 14px;
+}
+
+.proto-picker[data-position="top"] {
+  bottom: auto;
+  top: 24px;
+}
+
+
+</style></head>
+<body><main id="stage"></main>
+<nav data-position="top" class="proto-picker" aria-label="Prototype variants">
+  <span class="proto-picker-highlight" aria-hidden="true"></span>
+  <button class="proto-picker-item" data-active aria-current="true">Лента</button>
+  <button class="proto-picker-item">Liquid&nbsp;Glass</button>
+  <button class="proto-picker-item">Сетка</button>
+  <button class="proto-picker-item">Glass&nbsp;Strip</button>
+
+  <span class="proto-picker-divider" aria-hidden="true"></span>
+  <button class="proto-picker-item proto-picker-replay" aria-label="Replay animation (R)">↻</button>
+</nav>
+
+
+<script>
+function widget(){
+ const n="bar"
+ const pane='M4.2 14Q4.2 12 6.2 12H10C13 12 12 15 16 15S19 12 22 12H25.8Q27.8 12 27.8 14V21Q27.8 27.8 21 27.8H11Q4.2 27.8 4.2 21Z'
+ const films=`<g stroke="white" stroke-opacity=".8" stroke-width=".55">
+ <g class="left"><rect x="7" y="6.1" width="13.8" height="16" rx="2.4" fill="#56e4ec"/></g>
+ <g class="right"><rect x="11.4" y="6" width="13.8" height="16" rx="2.4" fill="#ff99b8"/></g>
+ <g class="film"><rect x="9.2" y="7.5" width="13.6" height="16" rx="2.2" fill="url(#dusk${n})"/>
+ <circle cx="18.8" cy="10.9" r="1.75" fill="#fffbed" stroke="none"/>
+ <path d="M9.6 14l3.8-3.1 5 4.6 4-2v7h-12.8Z" stroke="none" fill="#6850d4"/></g>
+ </g>`
+ const frost=`<defs>
+ <linearGradient id="dusk${n}" x1=".2" y1="0" x2=".8" y2="1">
+ <stop stop-color="#f8cffa"/><stop offset=".38" stop-color="#aa91ff"/><stop offset="1" stop-color="#4236ba"/></linearGradient>
+ <linearGradient id="fog${n}" x1="0" y1=".15" x2=".65" y2="1">
+ <stop stop-color="white" stop-opacity=".55"/><stop offset=".22" stop-color="var(--glass)" stop-opacity=".27"/>
+ <stop offset=".7" stop-color="var(--glass)" stop-opacity=".09"/><stop offset="1" stop-color="var(--glass)" stop-opacity=".42"/></linearGradient>
+ <linearGradient id="edge${n}" x2=".65" y2="1">
+ <stop stop-color="white"/><stop offset=".3" stop-color="#e7faff" stop-opacity=".85"/><stop offset=".6" stop-color="#c1cdff" stop-opacity=".12"/><stop offset="1" stop-color="white" stop-opacity=".95"/></linearGradient>
+ <linearGradient id="ray${n}"><stop stop-color="white" stop-opacity="0"/><stop offset=".5" stop-color="white" stop-opacity=".48"/><stop offset="1" stop-color="white" stop-opacity="0"/></linearGradient>
+ <filter id="blur${n}" x="-50%" y="-50%" width="200%" height="200%" color-interpolation-filters="sRGB"><feGaussianBlur stdDeviation="2.1"/></filter>
+ <clipPath id="inside${n}"><path d="${pane}"/></clipPath>
+ <clipPath id="above${n}"><path clip-rule="evenodd" d="M0 0H32V32H0Z ${pane}"/></clipPath>
+ <g id="films${n}" stroke="white" stroke-opacity=".8" stroke-width=".55">
+ <g class="left"><rect x="7" y="6.1" width="13.8" height="16" rx="2.4" fill="#56e4ec"/></g>
+ <g class="right"><rect x="11.4" y="6" width="13.8" height="16" rx="2.4" fill="#ff99b8"/></g>
+ <g class="film"><rect x="9.2" y="7.5" width="13.6" height="16" rx="2.2" fill="url(#dusk${n})"/>
+ <circle cx="18.8" cy="10.9" r="1.75" fill="#fffbed" stroke="none"/>
+ <path d="M9.6 14l3.8-3.1 5 4.6 4-2v7h-12.8Z" stroke="none" fill="#6850d4"/></g>
+ </g></defs>
+ <rect x="4.3" y="10" width="23.4" height="17" rx="5.2" fill="var(--base)" fill-opacity=".4" stroke="var(--outline)" stroke-opacity=".55" stroke-width=".6"/>
+ <g clip-path="url(#above${n})">${films}</g>
+ <g clip-path="url(#inside${n})">
+ <path d="${pane}" fill="var(--base)" opacity=".34"/>
+ <g filter="url(#blur${n})">${films}</g>
+ <path d="${pane}" fill="url(#fog${n})"/>
+ <path class="shine" d="M14 11H24L17 28H7Z" fill="url(#ray${n})"/>
+ <path d="${pane}" fill="none" stroke="url(#edge${n})" stroke-width="2.1" opacity=".55"/>
+ </g>
+ <path d="${pane}" fill="none" stroke="var(--outline)" stroke-opacity=".7" stroke-width=".85"/>
+ <path d="${pane}" fill="none" stroke="url(#edge${n})" stroke-width=".6"/>
+ <path d="M5.2 16V14Q5.2 13 6.3 13H9M26.6 21Q26.6 26.6 21 26.6" fill="none" stroke="#fff" stroke-opacity=".79" stroke-width=".45" stroke-linecap="round"/>
+ <g fill="none" stroke="var(--sign)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+ <path class="chevron" d="M13.3 20.6 16 22.6 18.7 20.6"/>
+ <path class="tick" pathLength="20" d="M12.8 21 15 23.2 19.5 18.7"/></g>`
+
+ return `<button class="hit" aria-label="Карман для референсов" aria-expanded="false" aria-controls="bridge"><svg viewBox="0 0 32 32" class="frost">${frost}</svg></button>`
+}
+const wall=`<svg class="wall" viewBox="0 0 720 850" preserveAspectRatio="none" aria-hidden="true"><defs>
+<linearGradient id="night" x2=".8" y2="1"><stop stop-color="#0e1028"/><stop offset=".46" stop-color="#26285d"/><stop offset=".76" stop-color="#6665c5"/><stop offset="1" stop-color="#e6abda"/></linearGradient>
+<linearGradient id="light" x1="0" x2="1" y2=".6"><stop stop-color="#96dcff"/><stop offset=".32" stop-color="#6383fd"/><stop offset=".68" stop-color="#bd92fb"/><stop offset="1" stop-color="#ffccb3"/></linearGradient>
+<linearGradient id="silk" x1=".2" y1=".1" x2=".55" y2=".95"><stop stop-color="#6482ff"/><stop offset=".25" stop-color="#334ac0"/><stop offset=".64" stop-color="#342a86"/><stop offset="1" stop-color="#0e0e2e"/></linearGradient>
+<linearGradient id="lilac" x2=".35" y2=".9"><stop stop-color="#ffc0c3"/><stop offset=".31" stop-color="#a481ec"/><stop offset=".68" stop-color="#5142b4"/><stop offset="1" stop-color="#191840"/></linearGradient>
+<linearGradient id="aurora" x1="0" x2="1" y2=".06"><stop stop-color="#287fff"/><stop offset=".36" stop-color="#a3d8ff"/><stop offset=".58" stop-color="#d47ee6"/><stop offset=".78" stop-color="#ffb5a3"/><stop offset="1" stop-color="#dcaaff"/></linearGradient>
+</defs>
+<path fill="url(#night)" d="M0 0H720V850H0Z"/>
+<path fill="url(#light)" d="M0 340C246 408 232 748 471 500S626 327 720 284V850H0Z"/>
+<path fill="url(#silk)" d="M0 341C214 417 211 782 481 502S634 361 720 290V850H0Z"/>
+<path fill="url(#lilac)" d="M720 299C528 386 663 645 348 668S139 536 0 492V850H720Z"/>
+<path fill="url(#aurora)" opacity=".85" d="M0 463C240 544 140 810 392 671S600 496 720 542V850H0Z"/>
+<path fill="url(#silk)" d="M0 464Q118 531 194 697T720 595V850H0Z"/>
+</svg>`
+const glyph=(d)=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${d}"/></svg>`
+const chevron='M9 5l7 7-7 7', check='M4 13l5 5L20 6',copy='M10 8h9q2 0 2 2v10H10q-2 0-2-2v-8q0-2 2-2ZM15 5V3H3v12h2'
+const motif=(n,fn)=>Array.from({length:n},(_,i)=>fn(i)).join('')
+const txt=(x,y,size,label,color='white',font='Arial',weight=500)=>`<text x="${x}" y="${y}" font-family="${font}" font-size="${size}" fill="${color}" font-weight="${weight}">${label}</text>`
+const dot=(x,y,r,c)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${c}"/>`
+const rect=(x,y,w,h,r,c)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${c}"/>`
+const art=(title,bg,content)=>({title,svg:`<svg viewBox="0 0 360 236" aria-hidden="true">${rect(0,0,360,236,0,bg)}${content}</svg>`})
+const library=[
+ art('Alto · плеер','#171821',txt(20,29,12,'ALTO     /     NOW PLAYING')+rect(18,48,144,168,12,'#fc6536')+
+ motif(15,i=>`<ellipse cx="90" cy="128" rx="59" ry="25" fill="none" stroke="#35172b" stroke-width="4" transform="rotate(${i*12} 90 128)"/>`)+dot(90,128,15,'#ffd9a8')+
+ txt(182,97,26,'In Bloom','white','Arial',700)+txt(183,119,13,'Mila Casey','#b1b1c6')+rect(182,145,151,3,2,'#494953')+rect(182,145,72,3,2,'#fc7240')+dot(254,146,4,'#fff')+dot(257,184,18,'white')+'<path fill="#181820" d="M253 177l11 7-11 7Z"/>'+txt(201,188,12,'◀◀')+txt(297,188,12,'▶▶')),
+ art('Drift · постер','#171b4e',motif(35,i=>`<ellipse transform="rotate(${-35+i*2.9} 180 118)" cx="180" cy="118" rx="${190-i*2.7}" ry="${36+i*.8}" fill="none" stroke="hsl(${185+i*2.5} 92% 70%)" stroke-width="4"/>`)+txt(92,142,78,'Drift','white','Georgia')+txt(23,216,10,'01   —   MOTION STUDIES')),
+ art('Forma · типографика','#f1e9d8',txt(15,35,12,'STUDIO   /   026','#353526')+motif(12,i=>`<ellipse transform="rotate(${i*30} 265 121)" cx="265" cy="76" rx="19" ry="44" fill="#336c48"/>`)+dot(265,121,22,'#efe6cb')+txt(12,134,64,'Forma','#1d3f26','Georgia')+txt(17,205,12,'Botanical collection','#243516')),
+ art('Линия горизонта','#ffb984',dot(243,89,54,'#fff2c3')+'<path fill="#df755d" d="M0 88L72 52L195 145L360 85V236H0"/><path fill="#88415c" d="M0 102Q155 188 360 70V236H0"/><path fill="#34274c" d="M0 138Q118 130 226 183T360 167V236H0"/>'+txt(22,205,28,'Sierra','white','Georgia')),
+ art('Orbit · аналитика','#101916',txt(23,33,13,'ORBIT    /    Overview')+txt(21,83,40,'84.6%','#ddffa8')+motif(21,i=>rect(23+i*15,202-(i*4+Math.sin(i*.68)*19+24),10,i*4+Math.sin(i*.68)*19+24,4,i==18?'#f8ffae':'#62c59c'))),
+ art('Studio · цвет','#ec91be',motif(8,i=>dot(212-i*8,115,111-i*13,i%2?'#f9d1da':'#da2948'))+txt(16,202,56,'Studio.','#32152e','Arial',800)),
+ art('Wave · звук','#e7e2ff',motif(64,i=>{let h=10+Math.abs(Math.sin(i*.17)*Math.cos(i*.063))*130;return rect(22+i*5,118-h/2,3,h,2,'#5632d9')})+txt(22,32,14,'Waveform  /  04','#312854')),
+ art('Mono · сетка','#222',motif(15,i=>rect(10+(i%5)*69,12+Math.floor(i/5)*72,62,66,i%3?2:34,i%4?'#eee':'#eb4a2b'))),
+ art('Sol · обложка','#154552',dot(180,116,94,'#ffb045')+motif(12,i=>rect(0,119+i*9,360,2+i*.55,0,'#154552'))+txt(22,210,35,'Sol.'))
+]
+const types=['strip','glass','grid','glass ribbon']
+const variants=types.map(type=>()=>render(type))
+let start=0,mode='preview',enter,leave,feedback,auto,scrollTime=0,buffer=null
+const get=id=>document.getElementById(id)
+const at=n=>(n+library.length)%library.length
+function tile(index,side=0){
+ const item=library[index]
+ const label=side?(side<0?'Предыдущий кадр':'Следующий кадр'):'Скопировать в демо-буфер · '+item.title
+ return `<button class="tile ${side?'side':''}" ${side?'data-step="'+side+'"':'data-frame="'+index+'"'} aria-label="${label}" title="${label}">${item.svg}<span class="badge">${glyph(copy)}</span></button>`
+}
+function panel(type){
+ const all=mode==='gallery', num=all?library.length:type==='grid'?6:4
+ const cards=!all&&type==='glass'?tile(at(start-1),-1)+tile(start)+tile(at(start+1),1):motif(num,i=>tile(all?i:at(start+i)))
+ if(!all&&type==='glass ribbon')return `<div class="tools">
+ <button class="nav" data-step="-1" aria-label="Назад">${glyph('M15 5l-7 7 7 7')}</button>
+ <span class="position">${start+1} / ${library.length}</span>
+ <button class="nav" data-step="1" aria-label="Вперёд">${glyph(chevron)}</button>
+ <span id="feedback" role="status">Клик · в демо-буфер</span>
+ <button id="all">Галерея ${glyph(chevron)}</button></div><div class="tiles">${cards}</div>`
+ return `<div class="top"><strong>${all?'Галерея':'Последние кадры'}</strong>
+ ${all?'<button class="mini" id="close" aria-label="Закрыть">'+glyph('M6 6l12 12M6 18L18 6')+'</button>':`<span class="position">${start+1} / ${library.length}</span><button class="nav" data-step="-1" aria-label="Назад">${glyph('M15 5l-7 7 7 7')}</button><button class="nav" data-step="1" aria-label="Вперёд">${glyph(chevron)}</button>`}
+ </div><div class="tiles">${cards}</div>
+ <div class="bottom"><span id="feedback" role="status">Клик · в демо-буфер</span>${all?'':`<button id="all">Галерея ${glyph(chevron)}</button>`}</div>`
+}
+function themeIcon(){
+ return glyph(document.body.classList.contains('day')?'M20 15A9 9 0 019 3a9 9 0 1011 12Z':'M17 12a5 5 0 11-10 0 5 5 0 0110 0M12 1v2m0 18v2M1 12h2m18 0h2M4 4l1.5 1.5m13 13L20 20M4 20l1.5-1.5m13-13L20 4')
+}
+function bufferText(){
+ return buffer?buffer.svg+'В демо-буфере · '+buffer.title+'<button id="empty" aria-label="Очистить демо-буфер">'+glyph('M6 6l12 12M6 18L18 6')+'</button>':''
+}
+function render(type){
+ clearTimers()
+ mode='preview'
+ stage.className=''
+ auto=setTimeout(()=>openPanel('preview'),400)
+ return wall+`<div class="intro"><h1>Быстрый просмотр</h1>
+ <p>Задержи курсор на кармашке на 0,4 с.<br>Листай колёсиком, выбирай кликом.</p>
+ <div id="demo" role="status" ${buffer?'':'hidden'}>${bufferText()}</div></div>
+ <button id="theme" aria-label="Сменить тему" title="Сменить тему">${themeIcon()}</button>
+ <div class="cue"><span>Наведи на значок</span>${glyph('M12 2v19M6 15l6 6 6-6')}</div>
+ <div class="bar" aria-hidden="true"><div class="apps">
+ <svg viewBox="0 0 22 22" fill="#48adff"><path d="M0 0h10v10H0zm12 0h10v10H12zM0 12h10v10H0zm12 0h10v10H12z"/></svg>
+ ${glyph('M17 10a7 7 0 11-14 0 7 7 0 0114 0M15 15l6 6')}
+ <svg viewBox="0 0 22 22"><path d="M0 4h9l3 3h10v12H0" fill="#fcbb3d"/><rect y="9" width="22" height="11" rx="2" fill="#ffdb71"/></svg>
+ <svg viewBox="0 0 22 22"><circle cx="11" cy="11" r="11" fill="#3ec3df"/><path d="M3 11l15-6-3 13-5-4 5-6-7 5" fill="#fff"/></svg>
+ </div><div class="devices"><span><svg width="14" height="18" fill="none" stroke="currentColor"><rect x="1" y="1" width="12" height="16" rx="6"/><path d="M7 1v5"/></svg>42%</span>
+ <span class="lang">РУС</span><svg class="wifi" width="20" height="16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M1 5Q10 -2 19 5M4 8Q10 3 16 8M7 11Q10 8 13 11M9 14h2"/></svg><time>19:28<br>13.12.2026</time></div></div>
+ ${widget()}<div id="bridge"><section class="panel ${type}" aria-label="Превью">${panel(type)}</section></div>`
+}
+function clearTimers(){
+ for(const id of [enter,leave,feedback,auto])clearTimeout(id)
+}
+function updatePanel(){
+ const node=stage.querySelector('.panel')
+ if(!node)return
+ node.className='panel '+(mode==='gallery'?'gallery':types[current])
+ node.innerHTML=panel(types[current])
+}
+function openPanel(kind){
+ clearTimers()
+ const hit=stage.querySelector('.hit')
+ if(!hit)return
+ mode=kind
+ stage.classList.remove('saved')
+ updatePanel()
+ stage.classList.add('open')
+ hit.setAttribute('aria-expanded','true')
+}
+function closePanel(){
+ clearTimers()
+ stage.classList.remove('open','saved')
+ stage.querySelector('.hit')?.setAttribute('aria-expanded','false')
+ mode='preview'
+}
+function step(n){
+ if(mode==='gallery')return
+ start=at(start+n)
+ const old=stage.querySelector('.tiles')
+ if(!old)return
+ if(old.closest('.ribbon')){
+  // Keep the navigation buttons and the three shared frames in place.
+  old.querySelector('.outgoing')?.remove()
+  const outgoing=n>0?old.firstElementChild:old.lastElementChild
+  const pitch=old.children[1].offsetLeft-old.children[0].offsetLeft
+  outgoing.classList.add('outgoing')
+  outgoing.inert=true
+  outgoing.style.left=n>0?'-'+pitch+'px':'calc(100% + 7px)'
+  old.insertAdjacentHTML(n>0?'beforeend':'afterbegin',tile(at(start+(n>0?3:0))))
+  stage.querySelector('.position').textContent=(start+1)+' / '+library.length
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches)outgoing.remove()
+  else{
+   const slide=old.animate([{transform:'translateX('+n*pitch+'px)'},{transform:'none'}],{duration:200,easing:'cubic-bezier(.23,1,.32,1)'})
+   slide.onfinish=()=>outgoing.remove()
+  }
+  return
+ }
+ const focused=document.activeElement.dataset.step
+ updatePanel()
+ if(focused)stage.querySelector('.nav[data-step="'+focused+'"]')?.focus({preventScroll:true})
+ if(!matchMedia('(prefers-reduced-motion: reduce)').matches)
+  stage.querySelector('.tiles').animate([{transform:'translateX('+n*10+'px)',opacity:.68},{transform:'none',opacity:1}],{duration:160,easing:'cubic-bezier(.23,1,.32,1)'})
+}
+function notify(text){
+ clearTimeout(feedback)
+ if(get('feedback'))get('feedback').textContent=text
+ feedback=setTimeout(()=>{
+  if(get('feedback'))get('feedback').textContent='Клик · в демо-буфер'
+  stage.classList.remove('saved')
+  stage.querySelectorAll('.done').forEach(el=>{el.classList.remove('done');el.querySelector('.badge').innerHTML=glyph(copy)})
+ },1300)
+}
+function storeDemo(el){
+ const index=Number(el.dataset.frame)
+ buffer=library[index]
+ get('demo').hidden=false
+ get('demo').innerHTML=bufferText()
+ stage.querySelectorAll('.done').forEach(b=>{b.classList.remove('done');b.querySelector('.badge').innerHTML=glyph(copy)})
+ el.classList.add('done')
+ el.querySelector('.badge').innerHTML=glyph(check)
+ notify('В демо-буфере · '+buffer.title.split(' · ')[0])
+}
+function pasteDemo(){
+ if(buffer){
+   openPanel('preview')
+   notify('Уже в галерее')
+   return
+ }
+ const i=library.length
+ library.unshift(art('Кадр '+(i+1),'hsl('+i*43+' 58% 50%)',dot(265,115,82,'#ffffff50')+txt(30,143,70,'No. '+(i+1),'white','Georgia')))
+ start=0
+ openPanel('preview')
+ stage.classList.add('saved')
+ notify('Тестовый кадр добавлен')
+}
+const stage = document.getElementById('stage');
+const picker = document.querySelector('.proto-picker');
+const highlight = picker.querySelector('.proto-picker-highlight');
+const items = [...picker.querySelectorAll('.proto-picker-item:not(.proto-picker-replay)')];
+const replay = picker.querySelector('.proto-picker-replay');
+let current = 0;
+
+function moveHighlight() {
+  const el = items[current];
+  highlight.style.width = el.offsetWidth + 'px';
+  highlight.style.transform = `translateX(${el.offsetLeft}px)`;
+}
+
+function mount(i) {
+  stage.innerHTML = '';
+  // Clear first, render next frame, so entrance animations re-run.
+  requestAnimationFrame(() => { stage.innerHTML = variants[i](); });
+}
+
+function setActive(i) {
+  if (i < 0 || i >= variants.length) return;
+  current = i;
+  items.forEach((el, j) => {
+    el.toggleAttribute('data-active', j === i);
+    if (j === i) el.setAttribute('aria-current', 'true');
+    else el.removeAttribute('aria-current');
+  });
+  moveHighlight();
+  const url = new URL(location);
+  url.searchParams.set('v', i + 1);
+  try { history.replaceState(null, '', url); } catch { /* local file URL restrictions */ }
+  mount(i);
+}
+
+items.forEach((el, i) => el.addEventListener('click', () => setActive(i)));
+replay?.addEventListener('click', () => mount(current));
+window.addEventListener('resize', moveHighlight);
+
+document.addEventListener('keydown', (e) => {
+  if (/^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName) || e.target.isContentEditable) return;
+  if (e.metaKey || e.ctrlKey || e.altKey) return;
+  const num = parseInt(e.key, 10);
+  if (num >= 1 && num <= variants.length) setActive(num - 1);
+  else if (e.key === 'ArrowRight') setActive((current + 1) % variants.length);
+  else if (e.key === 'ArrowLeft') setActive((current - 1 + variants.length) % variants.length);
+  else if (e.key === 'r' || e.key === 'R') mount(current);
+});
+
+const requested = parseInt(new URLSearchParams(location.search).get('v'), 10);
+setActive(requested >= 1 && requested <= variants.length ? requested - 1 : 0);
+// Enable the slide only after first paint, so load doesn't animate.
+requestAnimationFrame(() => requestAnimationFrame(() => picker.setAttribute('data-ready', '')));
+
+
+const zone=el=>el instanceof Element&&el.closest('.hit,#bridge')
+stage.addEventListener('pointerover',e=>{
+ if(e.pointerType==='touch'||!zone(e.target))return
+ clearTimeout(leave)
+ if(e.target.closest('.hit')&&!stage.classList.contains('open')){
+  clearTimeout(enter);clearTimeout(auto)
+  enter=setTimeout(()=>openPanel('preview'),400)
+ }
+})
+stage.addEventListener('pointerout',e=>{
+ if(!zone(e.target)||zone(e.relatedTarget)||mode==='gallery'||e.pointerType==='touch')return
+ clearTimeout(enter)
+ leave=setTimeout(closePanel,220)
+})
+stage.addEventListener('wheel',e=>{
+ if(!zone(e.target)||mode==='gallery'||e.ctrlKey||!e.deltaY)return
+ e.preventDefault()
+ const now=performance.now()
+ if(now-scrollTime<125)return
+ scrollTime=now
+ if(!stage.classList.contains('open'))openPanel('preview')
+ step(Math.sign(e.deltaY))
+},{passive:false})
+stage.addEventListener('click',e=>{
+ const b=e.target.closest('button')
+ if(!b){if(!zone(e.target))closePanel();return}
+ if(b.id==='empty'){
+   buffer=null
+   get('demo').hidden=true
+   get('demo').innerHTML=''
+   updatePanel()
+ }else if(b.id==='theme'){
+   document.body.classList.toggle('day')
+   b.innerHTML=themeIcon()
+   openPanel(mode)
+ }else if(b.matches('.hit')){
+   if(mode==='gallery')closePanel()
+   else if(e.pointerType==='touch'&&!stage.classList.contains('open'))openPanel('preview')
+   else openPanel('gallery')
+ }else if(b.id==='all')openPanel('gallery')
+ else if(b.id==='close')closePanel()
+ else if(b.dataset.step)step(Number(b.dataset.step))
+ else if(b.dataset.frame!==undefined)storeDemo(b)
+})
+document.addEventListener('keydown',e=>{
+ if(e.key==='Escape')closePanel()
+ if(e.ctrlKey&&e.code==='KeyV'&&stage.querySelector('.hit:hover,.hit:focus-visible')){
+   e.preventDefault()
+   if(!e.repeat)pasteDemo()
+ }
+ if(e.code==='KeyR'&&e.key.toLowerCase()!=='r'&&!e.altKey&&!e.ctrlKey&&!e.metaKey)mount(current)
+})
+document.addEventListener('paste',e=>{
+ if(stage.querySelector('.hit:hover,.hit:focus-visible')){e.preventDefault();pasteDemo()}
+})
+stage.addEventListener('focusin',e=>{
+ if(e.target.matches('.hit:focus-visible')&&!stage.classList.contains('open'))openPanel('preview')
+})
+</script></body></html>

@@ -1,0 +1,44 @@
+work\motion-9dad4263f1164e14bfc1ecefc63a20db
+Motion=True input=System.Windows.Input.Win32MouseDevice DPI=120
+PASS: No motion on keyboard open
+PASS: No motion on keyboard return
+PASS: Opening via thumbnail Pocket
+PASS: cleanup
+PASS: Return Pocket
+PASS: cleanup
+PASS: Card restored
+PASS: Opening via thumbnail Graphite
+PASS: cleanup
+PASS: Return Graphite
+PASS: cleanup
+PASS: Card restored
+PASS: Opening via thumbnail Frost
+PASS: cleanup
+PASS: Return Frost
+PASS: cleanup
+PASS: Card restored
+PASS: Opening via thumbnail Aurora
+PASS: cleanup
+PASS: Return Aurora
+PASS: cleanup
+PASS: Card restored
+Reverse 108,68158431062096;164,18947926070655;501,0617052553499;310,42701521816946 -> 108,68158431062096;164,18947926070655;501,0617052553499;310,42701521816946
+PASS: Reverse without jumping
+PASS: Previous completion cannot cancel new transition
+PASS: cleanup
+PASS: Escape is immediate
+PASS: Next frame interrupts
+PASS: No return to unrelated thumbnail
+PASS: Turning off animations interrupts
+PASS: No motion when disabled
+PASS: Compact viewer
+PASS: Resize interrupts
+PASS: cleanup
+PASS: Clipped source opens instantly
+PASS: Scroll restored
+PASS: Visible thumbnail on scrolled page
+PASS: cleanup
+PASS: Return to scrolled thumbnail
+PASS: cleanup
+PASS: Wheel interrupts without waiting
+PASS: Collapse releases images

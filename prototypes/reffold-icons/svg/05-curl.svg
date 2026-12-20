@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 256 256" fill="none">
+  <title>Reffold · Curl</title>
+  <defs>
+    <linearGradient id="paper" x1=".3" y1="0" x2=".45" y2="1"><stop offset="0" stop-color="#ffac57"/><stop offset=".43" stop-color="#ff6c37"/><stop offset=".86" stop-color="#f13720"/><stop offset="1" stop-color="#e82819"/></linearGradient>
+    <linearGradient id="edge" x1=".28" y1="0" x2=".8" y2="1"><stop offset="0" stop-color="#ffdd84"/><stop offset=".38" stop-color="#ff9148"/><stop offset="1" stop-color="#eb341d"/></linearGradient>
+    <linearGradient id="sunset" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fb527e"/><stop offset=".4" stop-color="#ff8747"/><stop offset=".8" stop-color="#ffc951"/><stop offset="1" stop-color="#ffc092"/></linearGradient>
+    <linearGradient id="sun" x1=".5" y1="0" x2=".5" y2="1"><stop offset="0" stop-color="#fffdec"/><stop offset="1" stop-color="#ffe88f"/></linearGradient>
+    <linearGradient id="ridge" x1="0" y1=".28" x2="1" y2="1"><stop offset="0" stop-color="#ef3594"/><stop offset="1" stop-color="#8331b7"/></linearGradient>
+    <linearGradient id="lake" x1=".22" y1=".2" x2=".9" y2=".7"><stop offset="0" stop-color="#89259c"/><stop offset="1" stop-color="#3e1377"/></linearGradient>
+    <linearGradient id="night" x1=".2" y1=".3" x2="1" y2=".8"><stop offset="0" stop-color="#34207a"/><stop offset="1" stop-color="#1c1552"/></linearGradient>
+    <linearGradient id="crease" x1=".27" y1=".22" x2=".68" y2=".54"><stop offset="0" stop-color="#820518" stop-opacity="0"/><stop offset=".68" stop-color="#6b0b16" stop-opacity=".73"/><stop offset="1" stop-color="#671216" stop-opacity=".9"/></linearGradient>
+    <linearGradient id="curl" x1=".54" y1=".62" x2=".27" y2=".27"><stop offset="0" stop-color="#ff9c4a"/><stop offset=".25" stop-color="#ffe6ab"/><stop offset=".66" stop-color="#fffce3"/><stop offset="1" stop-color="#fff1a6"/></linearGradient>
+  </defs>
+  <g transform="rotate(-8 128 128)">
+    <path d="M64 24H193Q221 24 221 52V166L154 237H64Q34 237 34 207V54Q34 24 64 24Z" fill="#a0361e"/>
+    <path d="M64 20H193Q221 20 221 48V163L153 233H64Q34 233 34 203V50Q34 20 64 20Z" fill="url(#paper)" stroke="url(#edge)" stroke-width="2"/>
+    <rect x="51" y="38" width="153" height="136" rx="18" fill="url(#sunset)"/>
+    <circle cx="130" cy="97" r="36" fill="url(#sun)"/>
+    <path d="M51 112C74 109 88 122 109 121C153 119 177 84 204 91V154Q204 174 186 174H69Q51 174 51 155Z" fill="url(#ridge)"/>
+    <path d="M51 135Q83 99 133 127Q174 151 204 114V155Q204 174 186 174H69Q51 174 51 155Z" fill="url(#lake)"/>
+    <path d="M51 154Q83 167 119 148C166 120 170 115 204 118V156Q204 174 186 174H69Q51 174 51 155Z" fill="url(#night)"/>
+    <path d="M54 196L118 196" stroke="#fff1d2" stroke-width="7" stroke-linecap="round"/>
+    <path d="M111 232C128 228 124 197 132 172Q139 152 160 152L221 137V163L153 233Z" fill="url(#crease)"/>
+    <path d="M124 233Q145 232 146 206L146 182Q146 160 171 160H205Q221 160 221 144V163L153 233Z" fill="url(#curl)"/>
+    <path d="M133 231Q146 226 146 206V182Q146 160 171 160H205Q219 160 221 150" stroke="#fffbed" stroke-width="2.5"/>
+  </g>
+</svg>

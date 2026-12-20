@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 256 256" fill="none">
+  <title>Reffold · Prism</title>
+  <defs>
+    <linearGradient id="base" x1=".2" y1="0" x2=".76" y2="1"><stop offset="0" stop-color="#177dff"/><stop offset=".4" stop-color="#3e39ff"/><stop offset=".7" stop-color="#723cfa"/><stop offset="1" stop-color="#cb8fff"/></linearGradient>
+    <linearGradient id="blue" x1=".06" y1=".9" x2=".84" y2="0"><stop offset="0" stop-color="#01c8dc"/><stop offset=".29" stop-color="#18a8ff"/><stop offset=".62" stop-color="#2e51ff"/><stop offset="1" stop-color="#73c6ff"/></linearGradient>
+    <linearGradient id="side" x1="0" y1=".45" x2="1" y2=".45"><stop offset="0" stop-color="#84f9ff"/><stop offset=".085" stop-color="#226af0"/><stop offset=".42" stop-color="#2d36e8"/><stop offset=".5" stop-color="#a6dfff"/><stop offset=".6" stop-color="#043acd"/><stop offset=".89" stop-color="#0623a4"/><stop offset="1" stop-color="#99f5ff"/></linearGradient>
+    <linearGradient id="shine" x1="0" y1="0" x2=".95" y2=".6"><stop offset="0" stop-color="#fdffff"/><stop offset=".32" stop-color="#64d9ff"/><stop offset=".58" stop-color="#eaffff"/><stop offset=".75" stop-color="#6eaaff"/><stop offset="1" stop-color="#ddffff"/></linearGradient>
+    <linearGradient id="reflection" x1="0" y1="0" x2="1" y2=".2"><stop offset="0" stop-color="#ffffff" stop-opacity=".08"/><stop offset=".21" stop-color="#ffffff" stop-opacity=".68"/><stop offset=".45" stop-color="#ffffff" stop-opacity=".07"/><stop offset=".84" stop-color="#ffffff" stop-opacity=".92"/><stop offset="1" stop-color="#ffffff" stop-opacity=".08"/></linearGradient>
+    <linearGradient id="shadow" x1="0" y1="0" x2=".8" y2="1"><stop offset="0" stop-color="#14e8ff"/><stop offset="1" stop-color="#152dba"/></linearGradient>
+    <linearGradient id="top" x1=".94" y1=".1" x2=".13" y2=".93"><stop offset="0" stop-color="#eefaff"/><stop offset=".22" stop-color="#70e3f8"/><stop offset=".42" stop-color="#2bb7fc"/><stop offset=".64" stop-color="#637eff"/><stop offset=".85" stop-color="#00d1f6"/><stop offset="1" stop-color="#b3ffff"/></linearGradient>
+    <linearGradient id="haze" x1=".18" y1="0" x2=".32" y2="1"><stop offset="0" stop-color="#ffffff" stop-opacity=".88"/><stop offset="1" stop-color="#bdffff" stop-opacity=".05"/></linearGradient>
+    <linearGradient id="ray" x1=".4" y1="0" x2=".6" y2="1"><stop offset="0" stop-color="#ffffff" stop-opacity=".35"/><stop offset="1" stop-color="#ffffff" stop-opacity="0"/></linearGradient>
+    <linearGradient id="mountain" x1="0" y1="0" x2=".55" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".63" stop-color="#d3faff"/><stop offset="1" stop-color="#72d9ff"/></linearGradient>
+  </defs>
+  <g transform="translate(0 85)">
+    <path transform="translate(0 11)" d="M112 23Q128 15 144 23L229 67Q249 78 229 90L144 136Q128 144 112 136L27 90Q7 78 27 67Z" fill="url(#side)" stroke="url(#shine)" stroke-width="2"/>
+    <path d="M17 78Q17 85 27 90L112 136Q128 144 144 136L229 90Q239 85 239 78V89Q239 96 229 101L144 147Q128 155 112 147L27 101Q17 96 17 89Z" fill="url(#side)"/>
+    <path d="M112 23Q128 15 144 23L229 67Q249 78 229 90L144 136Q128 144 112 136L27 90Q7 78 27 67Z" fill="url(#base)" stroke="url(#shine)" stroke-width="2.4"/>
+    <path d="M28 87L112 132Q128 140 144 132L228 87" stroke="url(#reflection)" stroke-width="2.3" stroke-linecap="round"/>
+  </g>
+  <path d="M40 151L106 114L151 115L216 151L144 190Q128 198 112 190Z" fill="#23038e" opacity=".66"/>
+  <g transform="translate(0 43)">
+    <path transform="translate(0 11)" d="M112 23Q128 15 144 23L229 67Q249 78 229 90L144 136Q128 144 112 136L27 90Q7 78 27 67Z" fill="url(#side)" stroke="url(#shine)" stroke-width="2"/>
+    <path d="M17 78Q17 85 27 90L112 136Q128 144 144 136L229 90Q239 85 239 78V89Q239 96 229 101L144 147Q128 155 112 147L27 101Q17 96 17 89Z" fill="url(#side)"/>
+    <path d="M112 23Q128 15 144 23L229 67Q249 78 229 90L144 136Q128 144 112 136L27 90Q7 78 27 67Z" fill="url(#blue)" stroke="url(#shine)" stroke-width="2.4"/>
+    <path d="M28 87L112 132Q128 140 144 132L228 87" stroke="url(#reflection)" stroke-width="2.3" stroke-linecap="round"/>
+  </g>
+  <path d="M40 109L110 70H146L216 109L144 148Q128 157 112 148Z" fill="url(#shadow)"/>
+  <g transform="translate(0 0)">
+    <path transform="translate(0 11)" d="M112 23Q128 15 144 23L229 67Q249 78 229 90L144 136Q128 144 112 136L27 90Q7 78 27 67Z" fill="url(#side)" stroke="url(#shine)" stroke-width="2"/>
+    <path d="M17 78Q17 85 27 90L112 136Q128 144 144 136L229 90Q239 85 239 78V89Q239 96 229 101L144 147Q128 155 112 147L27 101Q17 96 17 89Z" fill="url(#side)"/>
+    <path d="M112 23Q128 15 144 23L229 67Q249 78 229 90L144 136Q128 144 112 136L27 90Q7 78 27 67Z" fill="url(#top)" stroke="url(#shine)" stroke-width="2.4"/>
+    <path d="M28 87L112 132Q128 140 144 132L228 87" stroke="url(#reflection)" stroke-width="2.3" stroke-linecap="round"/>
+  </g>
+  <path d="M26 76L109 32Q127 22 143 30L206 63L155 58Q122 56 94 63L28 82Z" fill="url(#haze)"/>
+  <path d="M56 101L137 24L168 39L87 118Z" fill="url(#ray)"/>
+  <path d="M65 95L110 70Q116 66 124 70L140 79L161 68Q167 65 173 68L199 81L139 114Q128 119 117 114Z" fill="url(#mountain)"/>
+  <ellipse cx="130" cy="51" rx="14" ry="8" fill="#fff" opacity=".96"/>
+  <path d="M31 68L112 25Q127 18 143 25L201 55" stroke="white" opacity=".85" stroke-width="2.3" stroke-linecap="round"/>
+  <path d="M25 92L111 138Q126 146 144 138L230 92" stroke="url(#shine)" stroke-width="2.2"/>
+</svg>

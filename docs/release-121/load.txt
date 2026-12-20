@@ -1,0 +1,35 @@
+Generated 100 of 1000
+Generated 200 of 1000
+Generated 300 of 1000
+Generated 400 of 1000
+Generated 500 of 1000
+Generated 600 of 1000
+Generated 700 of 1000
+Generated 800 of 1000
+Generated 900 of 1000
+PASS: same pixels encoded as a different PNG
+Generated 1000 of 1000
+Initial load: 157 ms, reads=1000
+PASS: 1000 legacy records, 50 in trash, no precomputed hashes
+First new frame: 947 ms, differences=1000, verified=0
+PASS: first new frame saved
+Next new frame: 107 ms, differences=1000, verified=0
+PASS: subsequent new frame saved
+Reopen before migration: 84 ms, reads=1002
+Exact duplicate: 111 ms, differences=0, verified=1
+PASS: exact duplicate reused
+Alternate PNG duplicate: 175 ms, differences=72, verified=2
+PASS: alternate PNG reused before indexing
+New frame after reopening: 893 ms, differences=998, verified=2
+PASS: another new frame saved
+New during migration: 113 ms, differences=972, verified=28
+PASS: concurrent save during indexing
+Throttled migration including concurrent save: 64805 ms, CPU 17,17 s
+Reopen after migration: 77 ms, reads=1004
+PASS: all 1004 records readable and indexed after restart
+First new after migration: 91 ms, differences=0, verified=0
+PASS: first new save after indexing decodes no old originals
+Alternate PNG after migration: 131 ms, differences=0, verified=1
+PASS: alternate duplicate still reuses its original ID
+PASS: 2000 PNGs unchanged, 1000 verified hashes, metadata and backups intact
+Peak working set including generation: 203,3 MiB

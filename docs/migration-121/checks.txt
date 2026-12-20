@@ -1,0 +1,12 @@
+Smoke 237 PASS
+LibraryIntegrity 27 PASS
+Settings 115 PASS
+ResponsiveLayout 10 PASS
+Startup 21 PASS
+MemoryIdle 10 PASS
+ViewerMotion 41 PASS
+GalleryPerformance 1 PASS
+workflow 12 PASS
+seedcheck 14 PASS
+Total 488 PASS
+Monitors build only

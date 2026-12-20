@@ -1,0 +1,23 @@
+Smoke 237 PASS
+LibraryIntegrity 66 PASS
+Settings 144 PASS
+ResponsiveLayout 10 PASS
+Startup 21 PASS
+MemoryIdle 10 PASS
+ViewerMotion 41 PASS
+GalleryPerformance 1 PASS
+Diagnostics 29 PASS
+ImageProcessing 70 PASS
+workflow 12 PASS
+seedcheck 16 PASS
+recovery 17 PASS
+package-diagnostics 14 PASS
+package-crash 12 PASS
+LayoutEvents 9 PASS
+Monitors 43 PASS
+upgrade 25 PASS
+load 12 PASS
+package-load 17 PASS
+live 20 PASS
+Total 826 PASS
+Compatibility and comparative timings reported separately.

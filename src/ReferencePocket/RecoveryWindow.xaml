@@ -1,0 +1,37 @@
+<Window x:Class="ReferencePocket.RecoveryWindow" x:ClassModifier="internal"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:shell="clr-namespace:System.Windows.Shell;assembly=PresentationFramework"
+        Title="Восстановление Reffold" Icon="{DynamicResource PocketIcon}"
+        Width="480" SizeToContent="Height" WindowStartupLocation="CenterScreen"
+        WindowStyle="None" ResizeMode="NoResize" UseLayoutRounding="True"
+        Background="{DynamicResource PanelBrush}" Foreground="{DynamicResource InkBrush}"
+        FontFamily="Segoe UI" FontSize="14">
+    <shell:WindowChrome.WindowChrome>
+        <shell:WindowChrome CaptionHeight="58" ResizeBorderThickness="0" GlassFrameThickness="0" CornerRadius="12"/>
+    </shell:WindowChrome.WindowChrome>
+    <Border BorderThickness="1" BorderBrush="{DynamicResource LineBrush}" Background="{DynamicResource PanelBrush}"
+            Padding="22,16,22,22">
+        <StackPanel>
+            <DockPanel>
+                <Image Width="32" Height="32" Source="{DynamicResource PocketIcon}" Margin="0,0,10,0"/>
+                <TextBlock Text="Reffold" FontSize="17" FontWeight="SemiBold" VerticalAlignment="Center"/>
+                <Button Style="{StaticResource IconButton}" HorizontalAlignment="Right" Margin="0,0,-8,0"
+                        shell:WindowChrome.IsHitTestVisibleInChrome="True" AutomationProperties.Name="Закрыть окно"
+                        Click="Dismiss" FontFamily="Segoe MDL2 Assets" FontSize="13" Content="&#xE711;"/>
+            </DockPanel>
+            <TextBlock x:Name="Heading" Text="Reffold закрылся из-за ошибки" FontWeight="SemiBold"
+                       FontSize="21" TextWrapping="Wrap" Margin="0,18,0,8"/>
+            <TextBlock x:Name="Explanation" Foreground="{DynamicResource MutedBrush}" TextWrapping="Wrap"
+                       LineHeight="21" Text="Последнее действие могло не сохраниться. Чтобы вернуть карман на панель задач, перезапусти Reffold."/>
+            <TextBlock x:Name="LogStatus" Foreground="{DynamicResource AccentBrush}" Visibility="Collapsed"
+                       Margin="0,12,0,0" TextWrapping="Wrap" AutomationProperties.LiveSetting="Polite"/>
+            <DockPanel Margin="0,24,0,0" LastChildFill="False">
+                <Button x:Name="LogButton" Click="OpenLog" Content="Открыть журнал" DockPanel.Dock="Left"/>
+                <Button x:Name="ResumeButton" Click="Resume" Style="{StaticResource PrimaryButton}"
+                        DockPanel.Dock="Right" Content="Перезапустить" Margin="8,0,0,0"/>
+                <Button x:Name="CloseButton" IsCancel="True" DockPanel.Dock="Right" Content="Закрыть" Click="Dismiss"/>
+            </DockPanel>
+        </StackPanel>
+    </Border>
+</Window>

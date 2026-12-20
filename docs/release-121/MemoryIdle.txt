@@ -1,0 +1,10 @@
+PASS: 4K frame loaded
+PASS: hidden gallery releases images and cards
+PASS: immediate reopen cancels cleanup
+PASS: busy work defers collection
+PASS: idle collection releases 4K bitmap
+PASS: idle timer stays stopped after collection
+PASS: 4K frame loaded
+PASS: unsaved fields survive cleanup
+PASS: draft saves correctly after reopening
+PASS: stop cancels pending cleanup

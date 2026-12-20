@@ -1,0 +1,43 @@
+PASS: At least two Explorer bars available without another Reffold instance
+PASS: Exactly one visible pocket
+PASS: Battery gap 15px at 125 %
+PASS: Click and drop target on selected taskbar
+PASS: GalleryWindow at 125 % (1150,248) 1382x1104 inside (0,0) 2560x1380
+PASS: Gallery matches target work area without double scaling
+PASS: SettingsWindow at 125 % (952,164) 655x1046 inside (0,0) 2560x1380
+PASS: PreviewWindow at 125 % (1462,1172) 572x198 inside (0,0) 2560x1380
+PASS: Preview size remains stable
+PASS: Exactly one visible pocket
+PASS: Battery gap 12px at 100 %
+PASS: Click and drop target on selected taskbar
+PASS: GalleryWindow at 100 % (-1058,367) 1036x825 inside (-1920,182) 1920x1032
+PASS: Gallery matches target work area without double scaling
+PASS: Open gallery keeps search across displays
+PASS: SettingsWindow at 100 % (-1222,279) 524x841 inside (-1920,182) 1920x1032
+PASS: PreviewWindow at 100 % (-524,1048) 458x158 inside (-1920,182) 1920x1032
+PASS: Preview size remains stable
+PASS: Exactly one visible pocket
+PASS: Battery gap 12px at 100 %
+PASS: Click and drop target on selected taskbar
+PASS: GalleryWindow at 100 % (-1058,367) 1036x825 inside (-1920,182) 1920x1032
+PASS: Gallery matches target work area without double scaling
+PASS: SettingsWindow at 100 % (-1222,277) 524x841 inside (-1920,182) 1920x1032
+PASS: PreviewWindow at 100 % (-524,1048) 458x158 inside (-1920,182) 1920x1032
+PASS: Preview size remains stable
+PASS: Exactly one visible pocket
+PASS: Battery gap 15px at 125 %
+PASS: Click and drop target on selected taskbar
+PASS: GalleryWindow at 125 % (1150,248) 1382x1104 inside (0,0) 2560x1380
+PASS: Gallery matches target work area without double scaling
+PASS: SettingsWindow at 125 % (952,164) 655x1046 inside (0,0) 2560x1380
+PASS: PreviewWindow at 125 % (1462,1172) 572x198 inside (0,0) 2560x1380
+PASS: Preview size remains stable
+PASS: Exactly one visible pocket
+PASS: Battery gap 15px at 125 %
+PASS: Click and drop target on selected taskbar
+PASS: GalleryWindow at 125 % (1150,248) 1382x1104 inside (0,0) 2560x1380
+PASS: Gallery matches target work area without double scaling
+PASS: Open gallery keeps search across displays
+PASS: SettingsWindow at 125 % (952,167) 655x1046 inside (0,0) 2560x1380
+PASS: PreviewWindow at 125 % (1462,1172) 572x198 inside (0,0) 2560x1380
+PASS: Preview size remains stable

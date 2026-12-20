@@ -1,0 +1,48 @@
+Empty library
+PASS: isolated Win32 taskbar fixture
+PASS: Packaged EXE owns visible test strip
+PASS: Click delivered to test strip
+PASS: Branded gallery opens from test strip
+PASS: Gallery fits test work area
+PASS: Gallery collapses
+PASS: Packaged EXE owns visible test strip
+PASS: Click delivered to test strip
+PASS: Branded gallery opens from test strip
+PASS: Gallery fits test work area
+PASS: Gallery collapses
+PASS: Packaged EXE clean exit
+
+Reffold 1.1.2 fixture
+PASS: isolated Win32 taskbar fixture
+PASS: Compatibility fixture present
+PASS: Packaged EXE owns visible test strip
+PASS: Click delivered to test strip
+PASS: Branded gallery opens from test strip
+PASS: Gallery fits test work area
+PASS: Gallery collapses
+PASS: Packaged EXE owns visible test strip
+PASS: Click delivered to test strip
+PASS: Branded gallery opens from test strip
+PASS: Gallery fits test work area
+PASS: Gallery collapses
+PASS: Packaged EXE clean exit
+PASS: All 96 fixture files match the original after packaged launch
+PASS: 32 backup files match the corresponding primary files
+
+Missing, empty and truncated metadata
+PASS: isolated Win32 taskbar fixture
+PASS: Compatibility fixture present
+PASS: Packaged EXE owns visible test strip
+PASS: Click delivered to test strip
+PASS: Branded gallery opens from test strip
+PASS: Gallery fits test work area
+PASS: Gallery collapses
+PASS: Packaged EXE owns visible test strip
+PASS: Click delivered to test strip
+PASS: Branded gallery opens from test strip
+PASS: Gallery fits test work area
+PASS: Gallery collapses
+PASS: Packaged EXE clean exit
+PASS: All 96 fixture files match the original after packaged launch
+PASS: Damaged copies preserved after packaged recovery
+PASS: 32 backup files match the corresponding primary files

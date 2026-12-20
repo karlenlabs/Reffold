@@ -1,0 +1,20 @@
+Smoke 237 PASS
+LibraryIntegrity 56 PASS
+Settings 115 PASS
+ResponsiveLayout 10 PASS
+Startup 21 PASS
+MemoryIdle 10 PASS
+ViewerMotion 41 PASS
+GalleryPerformance 1 PASS
+Diagnostics 19 PASS
+workflow 12 PASS
+seedcheck 15 PASS
+recovery 16 PASS
+package-diagnostics 14 PASS
+Total 567 PASS
+Monitors build only
+Isolated clipboard unavailable: CreateWindowStation (5)
+
+Reffold 1.2.0 internal / SDK 10.0.405 / SHA-256
+AA44FE979E8EB0DA21CF4B1A2BE70C87831B009F2B9604A0F2BC0B9817486079  Reffold/Reffold.exe
+BCA359D7C6D8E454AEAE20EA81AD2B409DBCD762BBF3F9054AC3FBDF1FD3B492  Reffold-1.2.0-win-x64.zip

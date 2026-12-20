@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 256 256" fill="none">
+  <title>Reffold · Ligature</title>
+  <defs>
+    <linearGradient id="ink" x1=".28" y1="0" x2=".76" y2=".98"><stop offset="0" stop-color="#404249"/><stop offset=".39" stop-color="#24242a"/><stop offset=".72" stop-color="#161619"/><stop offset="1" stop-color="#0d0e10"/></linearGradient>
+    <linearGradient id="rim" x1=".2" y1="0" x2=".9" y2="1"><stop offset="0" stop-color="#85868b"/><stop offset=".26" stop-color="#45454f"/><stop offset=".68" stop-color="#15161c"/><stop offset="1" stop-color="#555762"/></linearGradient>
+    <linearGradient id="edge" x1=".28" y1="0" x2=".28" y2="1"><stop offset="0" stop-color="#ffffff" stop-opacity=".16"/><stop offset=".4" stop-color="#ffffff" stop-opacity="0"/><stop offset="1" stop-color="#ffffff" stop-opacity=".09"/></linearGradient>
+    <linearGradient id="ivory" x1=".3" y1="0" x2=".52" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".55" stop-color="#f6f9ff"/><stop offset="1" stop-color="#bbc0d0"/></linearGradient>
+    <linearGradient id="metal" x1="0" y1="0" x2=".2" y2="1"><stop offset="0" stop-color="#7b8293"/><stop offset="1" stop-color="#cdd7e8" stop-opacity="0"/></linearGradient>
+    <linearGradient id="acid" x1=".1" y1="0" x2=".78" y2="1"><stop offset="0" stop-color="#f2ffbe"/><stop offset=".48" stop-color="#d4ff4c"/><stop offset="1" stop-color="#9be213"/></linearGradient>
+    <linearGradient id="lime" x1=".2" y1="0" x2=".3" y2=".9"><stop offset="0" stop-color="#619112"/><stop offset="1" stop-color="#a0dd20" stop-opacity="0"/></linearGradient>
+  </defs>
+  <rect x="14" y="16" width="228" height="228" rx="62" fill="#06070a" stroke="#82848b" stroke-width="1.5"/>
+  <rect x="14" y="12" width="228" height="226" rx="62" fill="url(#ink)" stroke="url(#rim)" stroke-width="3"/>
+  <rect x="19" y="17" width="218" height="216" rx="58" stroke="url(#edge)" stroke-width="1.6"/>
+  <g transform="translate(-2 -2) skewX(-11)">
+    <path d="M92 212V104Q92 61 136 61H151V91H138Q125 91 125 105V109H160V137H125V191Z" fill="#040508"/>
+    <path d="M154 212V104Q154 61 198 61H213V91H200Q187 91 187 105V109H211V137H187V191Z" fill="#040508"/>
+    <path fill="url(#ivory)" d="M92 208V131H71V103H92V99Q92 55 136 55H152V85H138Q125 85 125 99V103H148V131H125V184Q125 187 122 189Z"/>
+    <path fill="url(#metal)" d="M92 169V131H125Z"/>
+    <path fill="url(#acid)" d="M154 208V131H131V103H154V99Q154 55 198 55H214V85H200Q187 85 187 99V103H211V131H187V184Q187 187 184 189Z"/>
+    <path fill="url(#lime)" d="M154 169V131H187Z"/>
+    <path d="M72 104H93V99Q93 56 136 56H151M132 104H155V99Q155 56 198 56H213" stroke="white" stroke-width="1.6" opacity=".58"/>
+  </g>
+</svg>

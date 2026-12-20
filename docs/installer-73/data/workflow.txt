@@ -1,0 +1,22 @@
+PASS: eight original PNG hashes match
+EXE SHA256 94B02B0F0AF51DDA12FC4F13A53938242FE2023F4B2247C4F59F9AD671BF20E7
+PASS: Reffold product name and file description
+{"TaskbarOwner":"explorer","Bar":"0,1380,2560,1440","Tray":"2010,1380,2560,1440"}
+Phase edit
+Visible taskbar icon in 1156 ms
+{"TaskbarOwner":"explorer","InsideTaskbar":true,"ChildOfTaskbar":true,"IconSize":"40 x 40","BatteryHubPresent":true,"CenterReceivesMouse":true}
+PASS: Reffold gallery title
+PASS: gallery count 8
+PASS: gallery count 7
+PASS: gallery count 8
+PASS: trash and undo
+PASS: clean exit
+Phase restart
+Visible taskbar icon in 346 ms
+{"TaskbarOwner":"explorer","InsideTaskbar":true,"ChildOfTaskbar":true,"IconSize":"40 x 40","BatteryHubPresent":true,"CenterReceivesMouse":true}
+PASS: Reffold gallery title
+PASS: gallery count 8
+PASS: gallery count 1
+PASS: saved note, tag and source found after process restart
+PASS: clean exit
+PASS: eight original PNG hashes match

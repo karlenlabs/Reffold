@@ -1,0 +1,245 @@
+PASS: empty library
+PASS: concurrent duplicate paste stores one frame
+PASS: original dimensions
+OCR status: Ready. Recognized text: Recently played Soft Signal Up next • Playlist
+PASS: Windows OCR reads the synthetic screen
+PASS: visual tag and OCR category
+PASS: compose Russian search
+PASS: search aliases
+PASS: OCR search
+PASS: manual tags survive analysis
+PASS: legacy record defaults to unstarred and keeps OCR
+PASS: ZIP restores originals and editable metadata
+PASS: isolated Win32 taskbar fixture
+PASS: Pocket default
+PASS: seed saved skin
+PASS: restore skin on startup
+PASS: miniature is a visible child of the taskbar
+PASS: strip fits to the left of the BatteryHub control
+PASS: native taskbar OLE target registered
+PASS: second strip works without TrayNotifyWnd and BatteryHub
+PASS: secondary click routes to its own bar and drop target
+PASS: primary click restores primary anchor
+PASS: native drag accepts copy only
+PASS: CF_HDROP delivers multiple file paths
+PASS: reject move-only source
+PASS: drop import deduplicates
+PASS: unique outbound PNGs match originals
+PASS: hover reverses from the current frame
+PASS: frames stop after hover settles
+PASS: press scales in over time
+PASS: save animates then holds a static checkmark
+PASS: save feedback fades without restarting hover
+PASS: Windows reduced motion shows immediate feedback
+PASS: persist Pocket
+PASS: native menu checked Pocket
+PASS: persist Graphite
+PASS: native menu checked Graphite
+PASS: persist Frost
+PASS: native menu checked Frost
+PASS: persist Aurora
+PASS: native menu checked Aurora
+PASS: unknown skin fallback
+PASS: repeated save restarts
+PASS: preview opens without activation
+PASS: empty preview
+PASS: no duplicates in small library
+PASS: four newest
+PASS: preview skips first two trashed images
+PASS: empty preview after last deletion
+PASS: live preview Pocket
+PASS: live preview Graphite
+PASS: live preview Frost
+PASS: live preview Aurora
+PASS: wrap backwards
+PASS: wrap forwards
+PASS: wheel moves one image
+PASS: copy dispatch targets original
+PASS: copy errors displayed
+PASS: preview hands off to gallery
+PASS: reopens at newest
+PASS: hover hook can be installed on the isolated Windows desktop
+PASS: click from mini-widget opens expanded gallery, 1106 DIP
+PASS: empty favorites
+PASS: hover lifts card and reveals actions
+PASS: mouse leave hides actions
+PASS: actions visible on keyboard focus
+PASS: quick copy dispatches original without opening detail
+PASS: saved a single favorite change
+PASS: pinned heart survives focus loss and disk reload
+PASS: saved a single favorite change
+PASS: favorites filter
+PASS: search intersects favorites
+PASS: saved a single favorite change
+PASS: unfavorite removes only from filtered view
+PASS: favorite roundtrip with tags, notes and ZIP
+PASS: layout controls change mode
+PASS: layout restored at startup
+PASS: distinct thumbnail sizes 460 0
+PASS: distinct thumbnail sizes 460 1
+PASS: distinct thumbnail sizes 460 2
+PASS: gallery updates in place Pocket 460
+PASS: gallery updates in place Graphite 460
+PASS: gallery updates in place Frost 460
+PASS: gallery updates in place Aurora 460
+PASS: distinct thumbnail sizes 880 0
+PASS: distinct thumbnail sizes 880 1
+PASS: distinct thumbnail sizes 880 2
+PASS: gallery updates in place Pocket 880
+PASS: gallery updates in place Graphite 880
+PASS: gallery updates in place Frost 880
+PASS: gallery updates in place Aurora 880
+PASS: distinct thumbnail sizes 1110 0
+PASS: distinct thumbnail sizes 1110 1
+PASS: distinct thumbnail sizes 1110 2
+PASS: gallery updates in place Pocket 1110
+PASS: gallery updates in place Graphite 1110
+PASS: gallery updates in place Frost 1110
+PASS: gallery updates in place Aurora 1110
+PASS: uniform grid restores row heights
+PASS: empty search
+PASS: filter grid by combined tags
+PASS: click opens a reference in the gallery window
+PASS: saved a single favorite change
+PASS: favorite in detail preserves draft
+PASS: retained detail, query and draft Pocket
+PASS: retained detail, query and draft Graphite
+PASS: retained detail, query and draft Frost
+PASS: retained detail, query and draft Aurora
+PASS: first Esc restores the query and grid
+PASS: draft reopens after leaving detail
+PASS: discard changes returns stored data
+PASS: arrows leave editor caret alone
+PASS: next frame clears editor and increments counter
+PASS: arrow returns to draft
+PASS: invalid URL not stored
+PASS: sidebar writes original metadata and deduplicates tags
+PASS: wraps to previous frame
+PASS: wraps to first frame
+PASS: latest full image wins after rapid navigation
+PASS: copy targets current frame
+PASS: expanded viewer hides panel
+PASS: Escape restores window
+PASS: filtered selection wraps, compact view
+PASS: compact info panel
+PASS: compact Escape returns to frame
+PASS: exact gallery scroll position restored
+PASS: header copy when info hidden
+PASS: full PNG beyond 1600px
+PASS: 1:1 uses actual device pixels
+PASS: pointer anchor stays fixed
+PASS: pan clamps at top left
+PASS: pan clamps at right edge
+PASS: Escape fits zoomed image
+PASS: offscreen card is virtualized
+PASS: last card realized after scrolling
+PASS: navigation beyond 48 loaded cards
+PASS: selection includes results beyond page one
+PASS: Escape cancels selection
+PASS: Delete in note never moves image
+PASS: collection operation completes
+PASS: move from detail hides search result
+PASS: collection operation completes
+PASS: undo restores search result
+PASS: outbound drag contains selection only if starting on selected card
+PASS: selection and checkboxes survive skin changes
+PASS: collection operation completes
+PASS: trash survives reload, active count excludes it
+PASS: ZIP excludes trash
+PASS: trashed favorite excluded
+PASS: trash has own viewer sequence
+PASS: collection operation completes
+PASS: restore preserves favorite, note, link, tags, date
+PASS: collection operation completes
+PASS: JPEG import schedules analysis once; corrupt file, active and trash repeats counted
+PASS: collection operation completes
+PASS: restore one
+PASS: purge refuses active items and foreign files
+PASS: locked metadata preserves original and thumbnail
+PASS: native dialog Reffold
+PASS: cancelling empty trash keeps item
+PASS: native dialog Reffold
+PASS: collection operation completes
+PASS: purge removes only owned copy, not imported source
+Edit 1148
+found edit 15601834 ok 42471128
+PASS: native dialog Импорт изображений
+PASS: picker imports JPEG
+PASS: new visual data survives restart without changing manual fields or text
+palette: 231D39 9370DB E6E6F9 accent 9370DB
+PASS: palette detects dominant, background, accent and dark theme
+PASS: combined query темные музыкальные плееры
+PASS: combined query тёмный плеер с фиолетовыми акцентами
+PASS: combined query dark music player purple
+PASS: combined query музыка
+PASS: combined query горизонтальный
+PASS: combined query recently played
+PASS: combined query круглые кнопки
+PASS: opposite theme rejected
+PASS: aspect ratio and orientation
+PASS: category пароль
+PASS: category Войти пароль
+PASS: category bank transactions
+PASS: category чаты сообщения
+PASS: category edit profile
+PASS: category choose a plan
+PASS: category новое событие
+PASS: JPEG variation has lower distance than a different layout
+PASS: transparent thumbnail
+MEAN ms (80 synthetic thumbnails, decode + profile): 1,246185
+PASS: query and color intersect
+PASS: palette and similarity action present
+PASS: accent swatch delivers expected HEX to clipboard adapter
+PASS: busy clipboard does not close view
+PASS: RGB HSL formatting
+PASS: tools enabled after original decoded
+PASS: original pixel and loupe Pocket
+PASS: top left edge
+PASS: bottom right edge
+PASS: full OCR text Pocket
+PASS: copy only selected text
+PASS: copy full text
+PASS: original pixel and loupe Graphite
+PASS: top left edge
+PASS: bottom right edge
+PASS: full OCR text Graphite
+PASS: copy only selected text
+PASS: copy full text
+PASS: original pixel and loupe Frost
+PASS: top left edge
+PASS: bottom right edge
+PASS: full OCR text Frost
+PASS: copy only selected text
+PASS: copy full text
+PASS: original pixel and loupe Aurora
+PASS: top left edge
+PASS: bottom right edge
+PASS: full OCR text Aurora
+PASS: copy only selected text
+PASS: copy full text
+OCR region Recently played
+PASS: OCR cropped to title
+PASS: restore full text after region
+PASS: ignore late area OCR
+pixel at 1:1 #231D39 history 2
+PASS: 1:1 original pixel and color history
+PASS: history copies in active format
+PASS: escape exits picker then zoom
+PASS: inline suggestion
+PASS: accept tag using enter
+Differences 2463b=68,9 0d534=76,6 8cde8=0,0 115da=102,8 01641=69,5 c70f1=13,7 c2c84=81,9 0ede4=73,2
+PASS: similar mode excludes anchor, filters weak matches
+PASS: viewer sequence in similarity order
+PASS: restore query and color filter
+PASS: similar browse preserves tag draft
+PASS: stop action visible
+PASS: collection analysis menu wired
+PASS: stop bulk analysis and re-enable menu
+PASS: full reanalysis skips trash
+PASS: full OCR refresh preserves user changes
+PASS: second Esc collapses gallery and leaves taskbar icon
+PASS: mini-widget follows layout changes
+PASS: isolated Win32 taskbar fixture
+PASS: OLE drop registered after taskbar restart
+PASS: mini-widget returns after the taskbar is recreated
+PASS: secondary strip returns after shell restart

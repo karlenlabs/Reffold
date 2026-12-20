@@ -1,0 +1,8 @@
+work\audit65\run-d8e791952bb84594b7a7901e84ac37e0
+written=2000 ms=5255
+written=4000 ms=9730
+written=6000 ms=14374
+written=8000 ms=18859
+written=10000 ms=23777
+Load ms=2400 files=30000 bytes=34697994
+PASS: 10000 distinct indexed entries

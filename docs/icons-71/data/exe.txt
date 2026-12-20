@@ -1,0 +1,11 @@
+Classic 16 8260896
+Classic 20 8261728
+Classic 24 8262876
+Classic 32 8264332
+Classic 40 8266548
+Classic 48 8269600
+Classic 64 8273492
+Classic 96 8279264
+Classic 128 8290152
+Classic 256 8307984
+bytes 189428710

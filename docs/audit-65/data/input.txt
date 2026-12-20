@@ -1,0 +1,17 @@
+PASS: shortcut is tested in the active Windows session
+Windows UI animation enabled: True
+PASS: Explorer taskbar available
+PASS: original pointer position available
+PASS: live strip ready for input
+PASS: test shortcut receiver is ready
+PASS: pointer can move over the empty test window
+System.InvalidOperationException: keyboard input is restricted to the foreground test window
+   at PocketSmoke.Check(Boolean success, String label) in work\smoke\PocketSmoke.cs:line 1340
+   at PocketSmoke.SendTestPaste(IntPtr receiver) in work\smoke\PocketSmoke.cs:line 1273
+   at PocketSmoke.TestLiveShortcutAsync() in work\smoke\PocketSmoke.cs:line 1242
+   at PocketSmoke.<>c__DisplayClass2_0.<<Run>b__0>d.MoveNext() in work\smoke\PocketSmoke.cs:line 56
+
+System.ComponentModel.Win32Exception (5): CreateWindowStation
+   at PocketSmoke.PrivateWindowStation() in work\smoke\PocketSmoke.cs:line 80
+   at PocketSmoke.Run(String[] args) in work\smoke\PocketSmoke.cs:line 43
+   at PocketSmoke.<>c__DisplayClass1_0.<Main>b__0() in work\smoke\PocketSmoke.cs:line 28

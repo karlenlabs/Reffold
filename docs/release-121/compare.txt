@@ -1,0 +1,55 @@
+1000 legacy PNGs, 2560 x 1440, new process per row, ms
+1.2.0 legacy
+Warmup: 218 ms
+First: 19105 ms
+Next: 120 ms
+Exact: 119 ms
+PASS: two new frames saved and exact duplicate reused
+1.2.1 legacy
+Warmup: 536 ms
+First: 4919 ms
+Next: 123 ms
+Exact: 119 ms
+PASS: two new frames saved and exact duplicate reused
+1.2.1 indexed
+Warmup: 182 ms
+First: 131 ms
+Next: 125 ms
+Exact: 134 ms
+PASS: two new frames saved and exact duplicate reused
+1.2.1 indexed
+Warmup: 187 ms
+First: 124 ms
+Next: 124 ms
+Exact: 135 ms
+PASS: two new frames saved and exact duplicate reused
+1.2.1 legacy
+Warmup: 181 ms
+First: 5039 ms
+Next: 123 ms
+Exact: 120 ms
+PASS: two new frames saved and exact duplicate reused
+1.2.0 legacy
+Warmup: 178 ms
+First: 15815 ms
+Next: 226 ms
+Exact: 122 ms
+PASS: two new frames saved and exact duplicate reused
+1.2.1 legacy
+Warmup: 190 ms
+First: 4696 ms
+Next: 97 ms
+Exact: 96 ms
+PASS: two new frames saved and exact duplicate reused
+1.2.0 legacy
+Warmup: 168 ms
+First: 15479 ms
+Next: 94 ms
+Exact: 98 ms
+PASS: two new frames saved and exact duplicate reused
+1.2.1 indexed
+Warmup: 184 ms
+First: 98 ms
+Next: 102 ms
+Exact: 117 ms
+PASS: two new frames saved and exact duplicate reused

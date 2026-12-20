@@ -1,0 +1,34 @@
+skin action workMs idleMs WS_MiB priv_MiB cards cache index readyMs cacheBytes results
+Frost open 492.1 530.2 228.7 191.8 48 12 10000 595.6 7699200 10000 кадров
+Frost bottom1 2.9 26.8 249.0 203.6 96 26 10000 28.5 16665600 10000 кадров
+Frost bottom2 3.1 31.3 253.9 208.9 144 25 10000 33.0 16093440 10000 кадров
+Frost bottom3 2.4 27.2 255.4 210.0 192 25 10000 29.5 16093440 10000 кадров
+Frost bottom4 2.6 25.0 258.8 211.5 240 25 10000 27.1 16093440 10000 кадров
+Scroll 0 containers 11 images 11 bytes 16487040
+Scroll 550 containers 15 images 14 bytes 16663680
+Scroll 1850 containers 14 images 13 bytes 16487040
+Scroll 3150 containers 16 images 15 bytes 16719360
+Scroll 4450 containers 15 images 14 bytes 16488960
+Scroll 5750 containers 15 images 14 bytes 16433280
+Scroll 7050 containers 17 images 16 bytes 16433280
+Scroll 8350 containers 15 images 14 bytes 16488960
+Scroll 9650 containers 16 images 15 bytes 16665600
+Scroll 10950 containers 17 images 16 bytes 16487040
+Scroll 12250 containers 15 images 14 bytes 16487040
+Scroll 13550 containers 14 images 13 bytes 16488960
+Scroll 14850 containers 16 images 15 bytes 16719360
+Scroll 16150 containers 15 images 14 bytes 16488960
+Scroll 17450 containers 15 images 14 bytes 16487040
+Scroll 18750 containers 17 images 16 bytes 16433280
+Scroll 20050 containers 15 images 14 bytes 16488960
+Scroll 21350 containers 11 images 10 bytes 16256640
+Scroll 21389 containers 11 images 10 bytes 16256640
+Scroll 10694 containers 16 images 15 bytes 16080000
+Scroll 0 containers 11 images 11 bytes 16310400
+Scroll 21389 containers 11 images 10 bytes 16256640
+460 count end 128 search start 21.6 visible height 113.6
+560 count end 256.8 search start 21.6 visible height 233.6
+635 count end 256.8 search start 21.6 visible height 233.6
+740 count end 256.8 search start 21.6 visible height 233.6
+1060 count end 411.20000000000005 search start 399.2 visible height 323.2
+1110 count end 411.20000000000005 search start 399.2 visible height 323.2

@@ -1,0 +1,27 @@
+work\settings-cd1545aa4e0544a2b61913aadad5eb2a
+PASS: Defaults
+PASS: Both settings menu commands
+PASS: Existing preferences
+PASS: Live skin Pocket
+PASS: Live skin Graphite
+PASS: Live skin Frost
+PASS: Quick skin choice updates settings
+PASS: Settings to gallery
+PASS: Gallery to settings
+PASS: Switch starts at previous position
+PASS: Switch reverses toward new state
+PASS: Switch settled
+PASS: Disabled preview
+PASS: Reduced motion
+PASS: Switch stops with animations disabled
+PASS: Preferences after restart
+PASS: Delay kept after enabling
+PASS: No startup changes on open or other edits
+PASS: Opt-in login
+PASS: Opt-out login
+PASS: Startup read/write error
+PASS: Short display can scroll to startup
+PASS: Esc closes only settings
+PASS: Corrupted JSON
+PASS: Delay fallback
+PASS: Session-only state if write fails

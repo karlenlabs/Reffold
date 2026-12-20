@@ -1,0 +1,21 @@
+PASS: scan stays off dispatcher without publishing a partial collection
+PASS: preview explains loading
+PASS: loading state disables collection-wide actions
+PASS: paste, import and search available
+PASS: premature export cannot replace previous archive
+PASS: existing image is a duplicate, not a repair
+PASS: duplicate stays in trash
+PASS: repair preserves tags during scan
+PASS: two concurrent captures committed exactly once before scan finishes
+PASS: drop bitmap saves while scan is paused
+PASS: file import deduplicates without showing an incomplete grid
+PASS: early close and reopen preserve loading mode
+PASS: early search runs on the completed index
+PASS: gallery and preview leave loading mode
+PASS: all new records retained, repaired record no longer marked unreadable
+PASS: stale disk record cannot replace newer edits
+PASS: disk and live collection agree
+PASS: final count excludes trash
+PASS: cancellation leaves no partial snapshot
+PASS: first run creates an empty library
+PASS: invalid root reports error without overwriting the file

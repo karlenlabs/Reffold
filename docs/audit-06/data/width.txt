@@ -1,0 +1,8 @@
+skin action workMs idleMs WS_MiB priv_MiB cards cache index results
+Frost open 664.6 706.0 183.7 163.3 48 48 0 10000 кадров
+460 count end 128 search start 21.6 visible height 113.6
+560 count end 256.8 search start 21.6 visible height 233.6
+635 count end 256.8 search start 21.6 visible height 233.6
+740 count end 256.8 search start 21.6 visible height 233.6
+1060 count end 411.20000000000005 search start 399.2 visible height 323.2
+1110 count end 411.20000000000005 search start 399.2 visible height 323.2

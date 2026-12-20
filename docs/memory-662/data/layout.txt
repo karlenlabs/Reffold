@@ -1,0 +1,15 @@
+work\layout-test-69e63d8ca8e6486c9e37c335a7352aed
+Pocket 460x360 viewport=219,2 search=259,2 gap=0
+Pocket 635x540 viewport=255,2 search=402,4 gap=0
+Pocket 1060x540 viewport=383,2 search=313,6 gap=15,999999999999929
+PASS: 36 sizes for Pocket
+Graphite 460x360 viewport=219,2 search=259,2 gap=0
+Graphite 635x540 viewport=255,2 search=402,4 gap=0
+Graphite 1060x540 viewport=383,2 search=313,6 gap=15,999999999999929
+PASS: 36 sizes for Graphite
+Frost 460x360 viewport=219,2 search=259,2 gap=0
+Frost 635x540 viewport=255,2 search=402,4 gap=0
+Frost 1060x540 viewport=383,2 search=313,6 gap=15,999999999999929
+PASS: 36 sizes for Frost
+PASS: filters, viewer, resizing, trash and selection
+PASS: import details, keyboard and reopening

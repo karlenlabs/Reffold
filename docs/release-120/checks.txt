@@ -1,0 +1,21 @@
+Smoke 237 PASS
+LibraryIntegrity 66 PASS
+Settings 144 PASS
+ResponsiveLayout 10 PASS
+Startup 21 PASS
+MemoryIdle 10 PASS
+ViewerMotion 41 PASS
+GalleryPerformance 1 PASS
+Diagnostics 19 PASS
+ImageProcessing 54 PASS
+workflow 12 PASS
+seedcheck 15 PASS
+recovery 16 PASS
+package-diagnostics 14 PASS
+LayoutEvents 9 PASS
+Monitors 43 PASS
+upgrade 25 PASS
+live-recheck 20 PASS
+Total 757 PASS
+Full two-monitor run replaces the initial primary-only run in this total.
+Compatibility run reported separately.

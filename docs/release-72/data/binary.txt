@@ -1,0 +1,25 @@
+PASS: PE x64 Windows GUI
+PASS: Classic 16, 20, 24, 32, 40, 48, 64, 96, 128, 256
+PASS: embedded runtime configuration
+[{"name":"Microsoft.NETCore.App","version":"8.0.32"},{"name":"Microsoft.WindowsDesktop.App","version":"8.0.32"}]
+PASS: Reffold.dll
+PASS: PresentationFramework.dll
+PASS: Microsoft.Windows.SDK.NET.dll
+PASS: WinRT.Runtime.dll
+PASS: System.Private.CoreLib.dll
+PASS: ru/PresentationFramework.resources.dll
+PASS: cs PresentationFramework.resources.dll excluded
+PASS: de PresentationFramework.resources.dll excluded
+PASS: es PresentationFramework.resources.dll excluded
+PASS: fr PresentationFramework.resources.dll excluded
+PASS: it PresentationFramework.resources.dll excluded
+PASS: ja PresentationFramework.resources.dll excluded
+PASS: ko PresentationFramework.resources.dll excluded
+PASS: pl PresentationFramework.resources.dll excluded
+PASS: pt-BR PresentationFramework.resources.dll excluded
+PASS: ru PresentationFramework.resources.dll kept
+PASS: tr PresentationFramework.resources.dll excluded
+PASS: zh-Hans PresentationFramework.resources.dll excluded
+PASS: zh-Hant PresentationFramework.resources.dll excluded
+PASS: all satellite sets checked
+EXE bytes 174284378

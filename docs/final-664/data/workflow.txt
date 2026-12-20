@@ -1,0 +1,17 @@
+PASS: eight original PNG hashes match
+EXE SHA256 1DB54B4257C788F9085B08BF88C58BCAE038B7CE441F0653B9B50408F96E9CD9
+{"TaskbarOwner":"explorer","Bar":"0,1380,2560,1440","Tray":"2010,1380,2560,1440"}
+Phase edit
+{"TaskbarOwner":"explorer","InsideTaskbar":true,"ChildOfTaskbar":true,"IconSize":"40 x 40","BatteryHubPresent":true,"CenterReceivesMouse":true}
+PASS: gallery count 8
+PASS: gallery count 7
+PASS: gallery count 8
+PASS: trash and undo
+PASS: clean exit
+Phase restart
+{"TaskbarOwner":"explorer","InsideTaskbar":true,"ChildOfTaskbar":true,"IconSize":"40 x 40","BatteryHubPresent":true,"CenterReceivesMouse":true}
+PASS: gallery count 8
+PASS: gallery count 1
+PASS: saved note, tag and source found after process restart
+PASS: clean exit
+PASS: eight original PNG hashes match

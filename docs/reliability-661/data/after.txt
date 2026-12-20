@@ -1,0 +1,18 @@
+work\audit65\run-58c1c7c4b301417b8ef8d034d738ef68
+PASS: Interrupted export leaves earlier backup intact
+PASS: Blocked edit left metadata intact
+PASS: Concurrent edits serialized
+PASS: 12 simultaneous captures stored once
+PASS: Unexpected file prevents permanent deletion
+Restart: loaded=7 unreadable=2 active=6
+PASS: Invalid metadata and missing original isolated on restart
+PASS: Missing preview falls back to original
+Corrupt preview: readable=True originalWidth=128
+Reimport 2: added=0, duplicates=0, failed=0 reason=
+Reimport 3: added=0, duplicates=0, failed=0 reason=
+Reimport 6: added=0, duplicates=0, failed=0 reason=
+Corrupt original: previewReadable=True, stillCorrupt=False
+Export after restart: originals=8, validOriginal2Included=True, corruptBytes6=342
+Original hashes after simulated damage: 8/8
+PASS: Clean backup restored all 8 original hashes
+Orphan temp: purge blocked, restorable=True

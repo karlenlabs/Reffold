@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0-windows10.0.26100.0</TargetFramework>
+    <SupportedOSPlatformVersion>10.0.19041.0</SupportedOSPlatformVersion>
+    <UseWPF>true</UseWPF>
+    <Nullable>enable</Nullable>
+    <ApplicationManifest>../../src/ReferencePocket/app.manifest</ApplicationManifest>
+    <StartupObject>MonitorTest</StartupObject>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="../../src/ReferencePocket/*.cs" />
+    <ApplicationDefinition Include="../../src/ReferencePocket/App.xaml" Link="App.xaml" />
+    <Page Include="../../src/ReferencePocket/*Window.xaml" Link="%(Filename)%(Extension)" />
+  </ItemGroup>
+</Project>

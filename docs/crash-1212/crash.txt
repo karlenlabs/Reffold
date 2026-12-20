@@ -1,0 +1,12 @@
+PASS: isolated Win32 taskbar fixture
+PASS: real dispatcher crash closes the isolated host with a private log
+PASS: clean process displays the notice before starting the widget
+PASS: restart button returns the widget to the test taskbar with the same library
+PASS: restart button returns the widget to the test taskbar with the same library
+PASS: restarted application exits cleanly
+PASS: packaged recovery times out without taking over a live process or consuming the notice
+PASS: deferred dialog closes without resuming the widget
+PASS: missing journal is explained without blocking close
+PASS: packaged EXE waits for explicit consent on next launch
+PASS: second launch cannot bypass the pending notice
+PASS: closing the packaged notice dismisses it once and keeps the log without restarting

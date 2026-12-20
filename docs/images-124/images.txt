@@ -1,0 +1,54 @@
+PASS: orientation-1.jpg all pixels
+PASS: orientation-1.jpg normalized PNG, thumbnail and repeat
+PASS: orientation-2.jpg all pixels
+PASS: orientation-2.jpg normalized PNG, thumbnail and repeat
+PASS: orientation-3.jpg all pixels
+PASS: orientation-3.jpg normalized PNG, thumbnail and repeat
+PASS: orientation-4.jpg all pixels
+PASS: orientation-4.jpg normalized PNG, thumbnail and repeat
+PASS: orientation-5.jpg all pixels
+PASS: orientation-5.jpg normalized PNG, thumbnail and repeat
+PASS: orientation-6.jpg all pixels
+PASS: orientation-6.jpg normalized PNG, thumbnail and repeat
+PASS: orientation-7.jpg all pixels
+PASS: orientation-7.jpg normalized PNG, thumbnail and repeat
+PASS: orientation-8.jpg all pixels
+PASS: orientation-8.jpg normalized PNG, thumbnail and repeat
+PASS: orientation-1.tif all pixels
+PASS: orientation-1.tif normalized PNG, thumbnail and repeat
+PASS: orientation-2.tif all pixels
+PASS: orientation-2.tif normalized PNG, thumbnail and repeat
+PASS: orientation-3.tif all pixels
+PASS: orientation-3.tif normalized PNG, thumbnail and repeat
+PASS: orientation-4.tif all pixels
+PASS: orientation-4.tif normalized PNG, thumbnail and repeat
+PASS: orientation-5.tif all pixels
+PASS: orientation-5.tif normalized PNG, thumbnail and repeat
+PASS: orientation-6.tif all pixels
+PASS: orientation-6.tif normalized PNG, thumbnail and repeat
+PASS: orientation-7.tif all pixels
+PASS: orientation-7.tif normalized PNG, thumbnail and repeat
+PASS: orientation-8.tif all pixels
+PASS: orientation-8.tif normalized PNG, thumbnail and repeat
+PASS: unknown orientation leaves image unchanged
+PASS: orientation applied before thumbnail downscaling
+PASS: DPI independent identity
+PASS: same bytes in different shapes differ
+PASS: alpha participates in identity
+PASS: one changed color bit produces a distinct identity
+PASS: streamed BGRA rows including zero and partial alpha
+PASS: new hash persisted in both documents
+PASS: folder ID still hashes encoded original
+PASS: distinct PNG byte streams, identical decoded pixels
+PASS: legacy fixture has no PixelHash
+PASS: concurrent alternate-encoder duplicates preserve old ID, metadata and original
+PASS: duplicate during incomplete startup
+PASS: startup reconciles live match
+PASS: verified legacy hash persisted on normal edit
+PASS: pixel duplicate does not resurrect trash
+PASS: alternate original still passes ZIP integrity
+PASS: pixel identity survives ZIP restore
+PASS: damaged alternate original never hides the new capture or gets overwritten
+PASS: purge allows reimport
+PASS: forged pixel hash cannot hide a different image
+PASS: unrecognized optional hash treated as legacy metadata

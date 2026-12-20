@@ -1,0 +1,13 @@
+EXE SHA256 07B900A1CD33E97FCAF90C9050038E86E0C10B0329079354DF85A4819B85B8F8
+PASS: isolated Win32 taskbar fixture
+PASS: Packaged EXE owns visible test strip
+PASS: Click delivered to test strip
+PASS: Branded gallery opens from test strip
+PASS: Gallery fits test work area
+PASS: Gallery collapses
+PASS: Packaged EXE owns visible test strip
+PASS: Click delivered to test strip
+PASS: Branded gallery opens from test strip
+PASS: Gallery fits test work area
+PASS: Gallery collapses
+PASS: Packaged EXE clean exit

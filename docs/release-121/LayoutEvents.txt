@@ -1,0 +1,9 @@
+PASS: isolated Win32 taskbar fixture
+PASS: hidden shell notification window
+PASS: adjacent widget move detected before fallback
+PASS: display notifications coalesced
+PASS: TaskbarCreated triggers refresh
+PASS: isolated Win32 taskbar fixture
+PASS: both strips and OLE return after shell windows are replaced
+PASS: one fallback layout check in idle interval
+PASS: shutdown removes listener and hooks

@@ -1,0 +1,8 @@
+{"TaskbarOwner":"explorer","Bar":"0,1380,2560,1440","Tray":"2010,1380,2560,1440"}
+{"TaskbarOwner":"explorer","InsideTaskbar":true,"ChildOfTaskbar":true,"IconSize":"40 x 40","BatteryHubPresent":true,"CenterReceivesMouse":true}
+strip ms 389
+{"phase":"idle","sampleMs":5013,"cpuMs":1187.5,"wsMiB":143.3,"privateMiB":106.9,"handles":480}
+Duplicate instance exit 0
+visible ms 455
+{"phase":"first open","sampleMs":1256,"cpuMs":1031.25,"wsMiB":216.0,"privateMiB":168.5,"handles":768}
+Gallery count Загрузка…

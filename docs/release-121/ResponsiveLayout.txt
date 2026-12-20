@@ -1,0 +1,10 @@
+PASS: 36 sizes for Pocket
+PASS: Pocket menu surfaces, shortcuts, Reffold name and drag zones
+PASS: 36 sizes for Graphite
+PASS: Graphite menu surfaces, shortcuts, Reffold name and drag zones
+PASS: 36 sizes for Frost
+PASS: Frost menu surfaces, shortcuts, Reffold name and drag zones
+PASS: 36 sizes for Aurora
+PASS: Aurora menu surfaces, shortcuts, Reffold name and drag zones
+PASS: filters, viewer, resizing, trash and selection
+PASS: import details, keyboard and reopening

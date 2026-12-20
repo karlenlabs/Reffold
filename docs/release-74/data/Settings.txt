@@ -1,0 +1,105 @@
+work\settings-87596a6e5cea48789029295563f00bf6
+PASS: Taskbar 100 %, left=-2560, mirrored=False, icon=32px
+PASS: Taskbar 100 %, left=-2560, mirrored=True, icon=32px
+PASS: Taskbar 100 %, left=1920, mirrored=False, icon=32px
+PASS: Taskbar 100 %, left=1920, mirrored=True, icon=32px
+PASS: Taskbar 125 %, left=-2560, mirrored=False, icon=40px
+PASS: Taskbar 125 %, left=-2560, mirrored=True, icon=40px
+PASS: Taskbar 125 %, left=1920, mirrored=False, icon=40px
+PASS: Taskbar 125 %, left=1920, mirrored=True, icon=40px
+PASS: Taskbar 150 %, left=-2560, mirrored=False, icon=48px
+PASS: Taskbar 150 %, left=-2560, mirrored=True, icon=48px
+PASS: Taskbar 150 %, left=1920, mirrored=False, icon=48px
+PASS: Taskbar 150 %, left=1920, mirrored=True, icon=48px
+PASS: Taskbar 175 %, left=-2560, mirrored=False, icon=56px
+PASS: Taskbar 175 %, left=-2560, mirrored=True, icon=56px
+PASS: Taskbar 175 %, left=1920, mirrored=False, icon=56px
+PASS: Taskbar 175 %, left=1920, mirrored=True, icon=56px
+PASS: Taskbar 200 %, left=-2560, mirrored=False, icon=64px
+PASS: Taskbar 200 %, left=-2560, mirrored=True, icon=64px
+PASS: Taskbar 200 %, left=1920, mirrored=False, icon=64px
+PASS: Taskbar 200 %, left=1920, mirrored=True, icon=64px
+PASS: Taskbar 250 %, left=-2560, mirrored=False, icon=80px
+PASS: Taskbar 250 %, left=-2560, mirrored=True, icon=80px
+PASS: Taskbar 250 %, left=1920, mirrored=False, icon=80px
+PASS: Taskbar 250 %, left=1920, mirrored=True, icon=80px
+PASS: Taskbar 300 %, left=-2560, mirrored=False, icon=96px
+PASS: Taskbar 300 %, left=-2560, mirrored=True, icon=96px
+PASS: Taskbar 300 %, left=1920, mirrored=False, icon=96px
+PASS: Taskbar 300 %, left=1920, mirrored=True, icon=96px
+PASS: Defaults
+PASS: Both settings menu commands
+PASS: Existing preferences
+PASS: Live skin Pocket
+PASS: Live skin Graphite
+PASS: Live skin Frost
+PASS: Quick skin choice updates settings
+PASS: Default icon for existing settings
+PASS: First unsync retains current icon
+PASS: Synchronized quick switch Pocket
+PASS: Synchronized quick switch Graphite
+PASS: Synchronized quick switch Frost
+PASS: Live icon and restart Classic
+PASS: Independent Pocket / Classic
+PASS: Independent Graphite / Classic
+PASS: Independent Frost / Classic
+PASS: Live icon and restart Soft
+PASS: Independent Pocket / Soft
+PASS: Independent Graphite / Soft
+PASS: Independent Frost / Soft
+PASS: Live icon and restart Graphite
+PASS: Independent Pocket / Graphite
+PASS: Independent Graphite / Graphite
+PASS: Independent Frost / Graphite
+PASS: Live icon and restart LiquidGlass
+PASS: Independent Pocket / LiquidGlass
+PASS: Independent Graphite / LiquidGlass
+PASS: Independent Frost / LiquidGlass
+PASS: Live icon and restart Frost
+PASS: Independent Pocket / Frost
+PASS: Independent Graphite / Frost
+PASS: Independent Frost / Frost
+PASS: Live icon and restart Aurora
+PASS: Independent Pocket / Aurora
+PASS: Independent Graphite / Aurora
+PASS: Independent Frost / Aurora
+PASS: Restore sync and keep manual choice on disk
+PASS: Return to manual choice
+PASS: Sync restored across windows
+PASS: Clicking the current icon pins the choice
+PASS: Warning when icon file is locked
+PASS: Repeat choice retries after write failure
+PASS: Distinct hover, photo, press, save, error and drop frames Classic light=False
+PASS: Distinct hover, photo, press, save, error and drop frames Classic light=True
+PASS: Distinct hover, photo, press, save, error and drop frames Soft light=False
+PASS: Distinct hover, photo, press, save, error and drop frames Soft light=True
+PASS: Distinct hover, photo, press, save, error and drop frames Graphite light=False
+PASS: Distinct hover, photo, press, save, error and drop frames Graphite light=True
+PASS: Distinct hover, photo, press, save, error and drop frames LiquidGlass light=False
+PASS: Distinct hover, photo, press, save, error and drop frames LiquidGlass light=True
+PASS: Distinct hover, photo, press, save, error and drop frames Frost light=False
+PASS: Distinct hover, photo, press, save, error and drop frames Frost light=True
+PASS: Distinct hover, photo, press, save, error and drop frames Aurora light=False
+PASS: Distinct hover, photo, press, save, error and drop frames Aurora light=True
+PASS: Six distinct taskbar images
+PASS: Settings to gallery
+PASS: Gallery to settings
+PASS: Switch starts at previous position
+PASS: Switch reverses toward new state
+PASS: Switch settled
+PASS: Disabled preview
+PASS: Reduced motion
+PASS: Switch stops with animations disabled
+PASS: Preferences after restart
+PASS: Delay kept after enabling
+PASS: No startup changes on open or other edits
+PASS: Opt-in login
+PASS: Opt-out login
+PASS: Startup read/write error
+PASS: Short display can scroll to startup
+PASS: Esc closes only settings
+PASS: Corrupted JSON
+PASS: Delay fallback
+PASS: Session-only state if write fails
+PASS: Icon choice still works for the session on write error
+PASS: Unknown icon falls back to sync

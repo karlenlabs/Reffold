@@ -1,0 +1,66 @@
+Empty library
+PASS: isolated Win32 taskbar fixture
+PASS: Packaged EXE owns visible test strip
+PASS: Click delivered to test strip
+PASS: Branded gallery opens from test strip
+PASS: Gallery fits test work area
+PASS: Gallery collapses
+PASS: Packaged EXE owns visible test strip
+PASS: Click delivered to test strip
+PASS: Branded gallery opens from test strip
+PASS: Gallery fits test work area
+PASS: Gallery collapses
+PASS: Packaged EXE clean exit
+
+Reffold 1.1.2 fixture
+PASS: isolated Win32 taskbar fixture
+PASS: Compatibility fixture present
+PASS: Packaged EXE owns visible test strip
+PASS: Click delivered to test strip
+PASS: Branded gallery opens from test strip
+PASS: Gallery fits test work area
+PASS: Gallery collapses
+PASS: Packaged EXE owns visible test strip
+PASS: Click delivered to test strip
+PASS: Branded gallery opens from test strip
+PASS: Gallery fits test work area
+PASS: Gallery collapses
+PASS: idle worker persisted all 32 legacy hashes
+PASS: Packaged EXE clean exit
+PASS: 64 PNGs byte-identical, only verified PixelHash added to 32 descriptions
+PASS: 32 backup files match the corresponding primary files
+
+Recovery
+PASS: isolated Win32 taskbar fixture
+PASS: Compatibility fixture present
+PASS: Packaged EXE owns visible test strip
+PASS: Click delivered to test strip
+PASS: Branded gallery opens from test strip
+PASS: Gallery fits test work area
+PASS: Gallery collapses
+PASS: Packaged EXE owns visible test strip
+PASS: Click delivered to test strip
+PASS: Branded gallery opens from test strip
+PASS: Gallery fits test work area
+PASS: Gallery collapses
+PASS: idle worker persisted all 32 legacy hashes
+PASS: Packaged EXE clean exit
+PASS: 64 PNGs byte-identical, only verified PixelHash added to 32 descriptions
+PASS: Damaged copies preserved after packaged recovery
+PASS: 32 backup files match the corresponding primary files
+
+Diagnostics
+PASS: isolated Win32 taskbar fixture
+PASS: Packaged EXE owns visible test strip
+PASS: Click delivered to test strip
+PASS: Branded gallery opens from test strip
+PASS: Gallery fits test work area
+PASS: Gallery collapses
+PASS: Packaged EXE owns visible test strip
+PASS: Click delivered to test strip
+PASS: Branded gallery opens from test strip
+PASS: Gallery fits test work area
+PASS: Gallery collapses
+PASS: Packaged EXE clean exit
+PASS: Packaged EXE diagnoses corrupt metadata in isolated log
+PASS: Private text, paths and IDs omitted, unreadable record retained

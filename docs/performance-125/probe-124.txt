@@ -1,0 +1,3 @@
+sample=1 paste_ms=332 export_still_running=False zip_ms=350 zip_bytes=32011940
+sample=2 paste_ms=373 export_still_running=False zip_ms=381 zip_bytes=32095410
+sample=3 paste_ms=376 export_still_running=False zip_ms=389 zip_bytes=32178880

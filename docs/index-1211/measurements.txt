@@ -1,0 +1,54 @@
+Trial 1, 1.2.0
+empty warmup: 181 ms, verified=0
+100 synthetic legacy images ready
+new on legacy: 1530 ms, verified=100
+new next: 93 ms, verified=100
+exact PNG after reopening: 95 ms, verified=1
+new after reopening: 1187 ms, verified=100
+
+Trial 1, 1.2.1 internal
+empty warmup: 172 ms, verified=0
+100 synthetic legacy images ready
+new on legacy: 518 ms, verified=0
+new next: 89 ms, verified=0
+exact PNG after reopening: 90 ms, verified=1
+new after reopening: 155 ms, verified=1
+migration with throttle: 6193 ms, 103 hash pairs
+first new after migration and restart: 91 ms, verified=0
+
+Trial 2, 1.2.0
+empty warmup: 173 ms, verified=0
+100 synthetic legacy images ready
+new on legacy: 1535 ms, verified=100
+new next: 88 ms, verified=100
+exact PNG after reopening: 90 ms, verified=1
+new after reopening: 1167 ms, verified=100
+
+Trial 2, 1.2.1 internal
+empty warmup: 167 ms, verified=0
+100 synthetic legacy images ready
+new on legacy: 520 ms, verified=0
+new next: 88 ms, verified=0
+exact PNG after reopening: 88 ms, verified=1
+new after reopening: 152 ms, verified=1
+migration with throttle: 6203 ms, 103 hash pairs
+first new after migration and restart: 91 ms, verified=0
+
+Trial 3, 1.2.0
+empty warmup: 173 ms, verified=0
+100 synthetic legacy images ready
+new on legacy: 1536 ms, verified=100
+new next: 90 ms, verified=100
+exact PNG after reopening: 89 ms, verified=1
+new after reopening: 1165 ms, verified=100
+
+Trial 3, 1.2.1 internal
+empty warmup: 170 ms, verified=0
+100 synthetic legacy images ready
+new on legacy: 516 ms, verified=0
+new next: 87 ms, verified=0
+exact PNG after reopening: 94 ms, verified=1
+new after reopening: 153 ms, verified=1
+migration with throttle: 6198 ms, 103 hash pairs
+first new after migration and restart: 89 ms, verified=0
+

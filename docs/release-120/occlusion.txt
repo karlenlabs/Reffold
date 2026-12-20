@@ -1,0 +1,3 @@
+     | Exception calling "VerifyDisplay" with "3" argument(s): "Taskbar strip cannot receive clicks.
+     | Hit=Chrome_RenderWidgetHostHWND (-1920,182,0,1262), icon=(-311,1222,-279,1254), bar=(-1920,1214,0,1262),
+     | visible=True, correct parent=True, hit sibling=False"

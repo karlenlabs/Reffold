@@ -1,0 +1,8 @@
+{"TaskbarOwner":"explorer","Bar":"0,1380,2560,1440","Tray":"2010,1380,2560,1440"}
+{"TaskbarOwner":"explorer","InsideTaskbar":true,"ChildOfTaskbar":true,"IconSize":"40 x 40","BatteryHubPresent":true,"CenterReceivesMouse":true}
+strip ms 493
+visible ms 485
+Gallery visible from launch ms 981
+First state 8 кадров at 1326
+Viewer 1 / 8
+{"CleanExit":0,"TestLibrary":"work\\startup663\\eight-5f5e9ccb"}

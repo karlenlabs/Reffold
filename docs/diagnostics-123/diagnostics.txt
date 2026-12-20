@@ -1,0 +1,19 @@
+PASS: normal work and cancellation create no log
+PASS: asynchronous failure reported immediately
+PASS: exception types, stack, codes and version present
+PASS: exception messages and source paths omitted
+PASS: real WPF dispatcher survives IO fault and throttles notices
+PASS: seekable PNG round trip keeps pixels
+PASS: forward-only PNG round trip keeps pixels
+PASS: bad file logged privately and next image imported
+PASS: metadata writable after recoverable UI failure
+PASS: log folder points to private test directory
+PASS: real unobserved task event recorded
+PASS: simulated memory exhaustion requests stop with immediate log
+PASS: repeated dispatcher faults trigger one stop
+PASS: unsafe dispatcher error never resumes normal work
+PASS: failed diagnostics never replace unrelated files or throw
+PASS: writer resumes when log is unlocked
+PASS: three bounded log files after repeated rotation
+PASS: concurrent logging keeps whole private entries
+PASS: fatal exception on dedicated thread logged before child process termination

@@ -1,0 +1,12 @@
+cards=48 visible=6 loaded=7 cacheBytes=5990400
+cards=48 visible=3 loaded=6 cacheBytes=10444800
+cards=96 visible=7 loaded=11 cacheBytes=13670400
+cards=96 visible=3 loaded=6 cacheBytes=16281600
+cards=144 visible=7 loaded=11 cacheBytes=16742400
+cards=144 visible=3 loaded=6 cacheBytes=16281600
+cards=192 visible=7 loaded=11 cacheBytes=16588800
+cards=192 visible=3 loaded=6 cacheBytes=16281600
+cards=240 visible=7 loaded=11 cacheBytes=16742400
+cards=240 visible=7 loaded=9 cacheBytes=16742400
+cards=240 visible=6 loaded=9 cacheBytes=16281600
+PASS: paging, scrolling, pixels, budget, selection, search, cancellation, collapse

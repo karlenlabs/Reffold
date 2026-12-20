@@ -1,0 +1,26 @@
+Test ID 83452c1fe19a4439807efd215b3c892d
+PASS: Unowned blocked
+PASS: Unregistered file left untouched
+PASS: Install returned success
+PASS: First installed executable matches payload
+PASS: Per-user uninstall entry matches path
+PASS: Start menu only by default
+PASS: BusyUpdate blocked
+PASS: BusyUninstall blocked
+PASS: Locked copy intact
+PASS: Upgrade returned success
+PASS: Upgraded copy matches release byte-for-byte
+PASS: Desktop link points to upgraded EXE
+PASS: Login command retained on upgrade
+PASS: Repair returned success
+PASS: Only one uninstaller after repair
+PASS: Remove returned success
+PASS: EXE, uninstaller and temporary registration gone
+PASS: Both shortcuts removed
+PASS: Matching login command removed
+PASS: Reinstall returned success
+PASS: RemoveAgain returned success
+PASS: EXE, uninstaller and temporary registration gone
+PASS: Retargeted shortcut retained
+PASS: Other login command retained
+PASS: Synthetic image and preference preserved

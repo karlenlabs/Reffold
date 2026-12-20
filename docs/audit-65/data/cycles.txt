@@ -1,0 +1,16 @@
+work\audit65\run-2c7a17a2c00e404ea70b70155249dabe
+cycle=1 ws=218.2 private=185.8 handles=823 cacheBytes=0 cards=0 pending=0 hidden=True
+cycle=5 ws=166.8 private=129.2 handles=828 cacheBytes=0 cards=0 pending=0 hidden=True
+cycle=10 ws=200.7 private=164.5 handles=828 cacheBytes=0 cards=0 pending=0 hidden=True
+cycle=15 ws=176.3 private=139.7 handles=829 cacheBytes=0 cards=0 pending=0 hidden=True
+cycle=20 ws=210.1 private=173.1 handles=831 cacheBytes=0 cards=0 pending=0 hidden=True
+cycle=25 ws=211.0 private=172.2 handles=831 cacheBytes=0 cards=0 pending=0 hidden=True
+cycle=30 ws=210.1 private=170.7 handles=831 cacheBytes=0 cards=0 pending=0 hidden=True
+cycle=35 ws=183.3 private=141.8 handles=831 cacheBytes=0 cards=0 pending=0 hidden=True
+cycle=40 ws=215.7 private=172.5 handles=831 cacheBytes=0 cards=0 pending=0 hidden=True
+cycle=45 ws=186.7 private=142.4 handles=831 cacheBytes=0 cards=0 pending=0 hidden=True
+cycle=50 ws=186.5 private=141.6 handles=832 cacheBytes=0 cards=0 pending=0 hidden=True
+cycle=51 ws=179.1 private=133.4 handles=832 cacheBytes=0 cards=0 pending=0 hidden=True
+open median=45.9ms p95=62.2ms max=463.5ms
+4K median=27.1ms p95=28.9ms max=45.1ms
+PASS: 50 open/search/view/back/hide cycles including 10 rapid navigation sequences

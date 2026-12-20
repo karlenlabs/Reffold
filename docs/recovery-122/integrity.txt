@@ -1,0 +1,56 @@
+PASS: clean export excludes trash
+PASS: restart isolates bad JSON and missing original
+PASS: silent export refuses partial replacement and cleans up
+PASS: declining keeps old ZIP byte for byte
+PASS: confirmation publishes a separate ZIP
+PASS: partial copy excludes damaged files and trash
+PASS: partial manifest identifies all omissions
+PASS: analysis falls back to original
+PASS: taskbar repairs corrupt portrait at full thumbnail size
+PASS: missing preview rebuilt
+PASS: three repairs without extra records
+PASS: replaced metadata and overwritten PNG retained byte for byte
+PASS: metadata preserved after restart
+PASS: healthy duplicates unchanged
+PASS: repair keeps trash state
+PASS: loaded metadata reused if disk JSON fails during session
+PASS: concurrent repairs serialize
+PASS: locked source protects earlier ZIP
+PASS: locked original is never replaced
+PASS: locked destination leaves no staged file
+PASS: restored ZIP matches all eight hashes
+PASS: purge preflights every file
+PASS: purge handles only known temporary names
+PASS: export detects new broken directory since launch
+PASS: empty library never replaces an existing backup
+PASS: no ZIP if all records are damaged
+PASS: non-ZIP destination rejected
+PASS: capture publishes an identical backup
+PASS: mirror contains the latest confirmed edit
+PASS: startup restores empty JSON including trash, favorite, tags, note and dates
+PASS: empty damaged file quarantined
+PASS: restored trash excluded from ZIP
+PASS: missing primary restored
+PASS: wrong primary ID quarantined byte for byte
+PASS: wrong backup ID refused without rewriting files
+PASS: two corrupt documents remain untouched on load
+PASS: locked primary never treated as corruption
+PASS: no replacement during lock
+PASS: duplicate repairs from backup with no cached record
+PASS: locked backup stops purge before deletion
+PASS: ZIP restores and exports only verified primary metadata
+PASS: legacy backfill leaves primary untouched
+PASS: damaged backup retained before rebuilding
+PASS: conflicting metadata at the same revision retained for inspection
+PASS: unexpected newer backup never silently overwritten during startup
+PASS: failed update leaves memory and both files intact
+PASS: backup failure warns, retains committed edit and resyncs
+PASS: concurrent edits commit serially without temp files
+PASS: writer stopped at staged
+PASS: complete record after staged interruption
+PASS: mirror synchronized after staged
+PASS: purge recognizes interrupted staged files
+PASS: writer stopped at published
+PASS: complete record after published interruption
+PASS: mirror synchronized after published
+PASS: purge recognizes interrupted published files

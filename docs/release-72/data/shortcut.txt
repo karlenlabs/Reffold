@@ -1,0 +1,21 @@
+PASS: shortcut is tested in the active Windows session
+Windows UI animation enabled: True
+PASS: Explorer taskbar available
+PASS: original pointer position available
+PASS: live strip ready for input
+PASS: test shortcut receiver is ready
+PASS: pointer can move over the empty test window
+PASS: empty foreground test area under pointer
+PASS: focus empty test window
+PASS: keyboard input is restricted to the foreground test window
+PASS: Windows accepted the test chord
+PASS: normal Ctrl+V reaches the foreground outside the strip
+PASS: pointer can hover over the real taskbar strip
+PASS: strip receives mouse hits while the test window stays foreground
+PASS: keyboard input is restricted to the foreground test window
+PASS: Windows accepted the test chord
+PASS: Ctrl+V while hovered invokes the mini-widget only
+PASS: pointer leaves the strip
+PASS: keyboard input is restricted to the foreground test window
+PASS: Windows accepted the test chord
+PASS: normal paste resumes immediately after leaving the strip

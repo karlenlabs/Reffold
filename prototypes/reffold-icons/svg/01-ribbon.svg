@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 256 256" fill="none">
+  <title>Reffold · Ribbon</title>
+  <defs>
+    <linearGradient id="stem" x1="0" y1="0" x2=".24" y2="1"><stop offset="0" stop-color="#6940ff"/><stop offset=".5" stop-color="#4746ff"/><stop offset="1" stop-color="#39cdff"/></linearGradient>
+    <linearGradient id="heel" x1=".5" y1="0" x2=".39" y2=".8"><stop offset="0" stop-color="#261170"/><stop offset=".4" stop-color="#3902b5"/><stop offset="1" stop-color="#4036ec" stop-opacity="0"/></linearGradient>
+    <linearGradient id="leg" x1=".2" y1="0" x2=".7" y2="1"><stop offset="0" stop-color="#4521a9"/><stop offset="0.5" stop-color="#6631ea"/><stop offset="1" stop-color="#9371ff"/></linearGradient>
+    <linearGradient id="fold" x1=".3" y1=".3" x2=".62" y2=".93"><stop offset="0" stop-color="#210575"/><stop offset="1" stop-color="#331098" stop-opacity="0"/></linearGradient>
+    <linearGradient id="loop" x1="0" y1=".55" x2="1" y2=".35"><stop offset="0" stop-color="#b49aff"/><stop offset=".35" stop-color="#925aff"/><stop offset=".67" stop-color="#733dff"/><stop offset="1" stop-color="#5940f6"/></linearGradient>
+    <linearGradient id="crease" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9e82ff"/><stop offset="1" stop-color="#714cfd"/></linearGradient>
+    <linearGradient id="face" x1=".1" y1=".5" x2="1" y2=".5"><stop offset="0" stop-color="#45edff"/><stop offset="0.5" stop-color="#619eff"/><stop offset="1" stop-color="#7360ff"/></linearGradient>
+  </defs>
+  <path fill="url(#stem)" d="M29 77Q29 68 37 61L80 26Q84 22 91 22V100V196Q91 204 82 210L42 236Q29 244 29 228Z"/>
+  <path fill="url(#heel)" d="M29 203V78Q29 67 36 61L91 23V203Z"/>
+  <path fill="url(#leg)" d="M92 124H165L231 220Q241 235 224 235H179Q169 235 164 227Z"/>
+  <path fill="url(#fold)" d="M92 124H165L199 173L144 198Z"/>
+  <path fill="url(#loop)" d="M29 79Q29 69 36 61L74 26Q81 19 93 19H151C194 19 225 48 225 90C225 131 195 163 151 163H119L91 124L113 110Q116 108 123 108H147C162 108 170 101 170 89C170 77 161 70 147 70H51Q29 70 29 86Z"/>
+  <path fill="url(#crease)" d="M92 125Q88 119 95 114L112 104Q117 101 125 101H149Q168 101 170 86Q175 110 149 110H123Q116 110 111 113Z"/>
+  <path fill="url(#face)" d="M92 125Q88 119 95 114L112 104Q117 101 125 101H149C165 101 171 94 170 85C172 103 166 119 155 133Q142 150 119 163Z"/>
+  <path d="M30 78Q30 69 37 62L75 27Q81 20 94 20H151C188 20 216 42 222 75" stroke="#fff" stroke-opacity=".38" stroke-width="2"/>
+  <path d="M30 225V85Q30 70 50 70H122M120 162H151Q184 162 202 142" stroke="#f8eeff" stroke-opacity=".27" stroke-width="1.6"/>
+</svg>

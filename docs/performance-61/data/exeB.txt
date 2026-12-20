@@ -1,0 +1,17 @@
+{"TaskbarOwner":"explorer","Bar":"0,1380,2560,1440","Tray":"2010,1380,2560,1440"}
+{"TaskbarOwner":"explorer","InsideTaskbar":true,"ChildOfTaskbar":true,"IconSize":"40 x 40","BatteryHubPresent":true,"CenterReceivesMouse":true}
+strip ms 1517
+{"phase":"idle","sampleMs":12514,"cpuMs":78.12,"wsMiB":228.7,"privateMiB":106.8,"handles":513}
+visible ms 545
+{"phase":"first open","sampleMs":1255,"cpuMs":875.0,"wsMiB":313.4,"privateMiB":191.1,"handles":776}
+Gallery count 8 кадров
+Viewer 1 / 8
+{"phase":"view","sampleMs":807,"cpuMs":609.38,"wsMiB":340.7,"privateMiB":224.8,"handles":817}
+{"phase":"hidden","sampleMs":3004,"cpuMs":250.0,"wsMiB":341.0,"privateMiB":224.7,"handles":817}
+visible ms 24
+visible ms 14
+visible ms 15
+visible ms 15
+visible ms 15
+{"phase":"hidden after 5 cycles","sampleMs":12013,"cpuMs":31.25,"wsMiB":319.1,"privateMiB":197.5,"handles":808}
+{"CleanExit":0,"TestLibrary":"work\\perf61\\sample-180d950f"}
