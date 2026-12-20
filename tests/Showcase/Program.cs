@@ -105,14 +105,17 @@ internal static class Showcase
             Save(view, output, $"gallery-{skin}");
         }
 
-        Application.Current.Resources.MergedDictionaries[0] = new SkinResources(TaskbarSkin.Aurora);
         Click(Filter("Онбординг банка"));
-        await Layout(view, 1110, 836);
-        Save(view, output, "collection-Aurora");
+        foreach (var skin in new[] { TaskbarSkin.Aurora, TaskbarSkin.Pocket, TaskbarSkin.Graphite })
+        {
+            Application.Current.Resources.MergedDictionaries[0] = new SkinResources(skin);
+            await Layout(view, 1110, 836);
+            Save(view, output, $"collection-{skin}");
+        }
         Click(Filter("Все"));
         await Layout(view, 1110, 836);
 
-        foreach (var skin in new[] { TaskbarSkin.Aurora, TaskbarSkin.Pocket })
+        foreach (var skin in new[] { TaskbarSkin.Aurora, TaskbarSkin.Pocket, TaskbarSkin.Graphite })
         {
             Application.Current.Resources.MergedDictionaries[0] = new SkinResources(skin);
             await Layout(view, 1110, 836);
