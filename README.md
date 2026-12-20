@@ -57,7 +57,7 @@
   </tr>
   <tr>
     <td align="center"><sub>Pocket</sub></td>
-    <td align="center"><sub>Graphite</sub></td>
+    <td align="center"><sub>Aurora</sub></td>
     <td align="center"><sub>Frost</sub></td>
   </tr>
 </table>
