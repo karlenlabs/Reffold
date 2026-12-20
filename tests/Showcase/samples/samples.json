@@ -1,0 +1,137 @@
+[
+ {
+  "file": "forma.png",
+  "category": "Сайты",
+  "manualCategory": "Постеры",
+  "tags": [
+   "постер",
+   "линии"
+  ],
+  "collections": [
+   "Типографика"
+  ],
+  "favorite": true,
+  "minutes": 5
+ },
+ {
+  "file": "orbit.png",
+  "category": "Сайты",
+  "manualCategory": "Постеры",
+  "source": "https://www.behance.net/gallery/orbit",
+  "minutes": 40
+ },
+ {
+  "file": "player.png",
+  "category": "Медиаплееры",
+  "tags": [
+   "плеер",
+   "тёмная тема"
+  ],
+  "collections": [
+   "Тёмные интерфейсы"
+  ],
+  "minutes": 70
+ },
+ {
+  "file": "login.png",
+  "category": "Авторизация",
+  "note": "Онбординг банка: экран входа",
+  "collections": [
+   "Онбординг банка"
+  ],
+  "minutes": 110
+ },
+ {
+  "file": "dashboard.png",
+  "category": "Дашборды",
+  "tags": [
+   "дашборд",
+   "графики"
+  ],
+  "collections": [
+   "Тёмные интерфейсы"
+  ],
+  "favorite": true,
+  "minutes": 150
+ },
+ {
+  "file": "pricing.png",
+  "category": "Подписки",
+  "source": "https://dribbble.com/shots/pricing-cards",
+  "minutes": 200
+ },
+ {
+  "file": "calendar.png",
+  "category": "Календари",
+  "tags": [
+   "календарь"
+  ],
+  "minutes": 260
+ },
+ {
+  "file": "chat.png",
+  "category": "Мессенджеры",
+  "note": "Пузыри с большим радиусом",
+  "collections": [
+   "Тёмные интерфейсы"
+  ],
+  "minutes": 320
+ },
+ {
+  "file": "grotesk.png",
+  "category": "",
+  "manualCategory": "Постеры",
+  "tags": [
+   "шрифт",
+   "жёлтый"
+  ],
+  "collections": [
+   "Типографика"
+  ],
+  "minutes": 400
+ },
+ {
+  "file": "lumen.png",
+  "category": "",
+  "tags": [
+   "градиент"
+  ],
+  "favorite": true,
+  "minutes": 460
+ },
+ {
+  "file": "settings.png",
+  "category": "Настройки",
+  "tags": [
+   "переключатели"
+  ],
+  "collections": [
+   "Онбординг банка"
+  ],
+  "minutes": 520
+ },
+ {
+  "file": "landing.png",
+  "category": "Сайты",
+  "source": "https://www.awwwards.com/sites/calm",
+  "minutes": 600
+ },
+ {
+  "file": "banking.png",
+  "category": "Банкинг",
+  "note": "Онбординг банка: главная с картой",
+  "collections": [
+   "Онбординг банка"
+  ],
+  "minutes": 700
+ },
+ {
+  "file": "icons.png",
+  "category": "",
+  "manualCategory": "Иконки",
+  "tags": [
+   "иконки"
+  ],
+  "minutes": 780
+ }
+]

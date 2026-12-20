@@ -255,7 +255,9 @@ public partial class GalleryWindow : Window
             Grid.SetRowSpan(FilterScroll, wide ? 6 : 1);
             FilterScroll.Margin = wide ? new Thickness(14,78,0,10) : low ? new Thickness(14,0,14,2) : new Thickness(21,0,20,7);
             FilterScroll.MaxHeight = wide ? double.PositiveInfinity : 80;
-            Filters.ItemWidth = wide ? 170 : double.NaN;
+            // Leave room for the vertical scroll bar. A WrapPanel item wider than the panel
+            // makes every second rail row collapse to zero height once the list scrolls.
+            Filters.ItemWidth = wide ? 164 : double.NaN;
             // Rail rows size themselves (38 + 6 margin) so the heading and divider stay compact.
             Filters.ItemHeight = double.NaN;
             ShowRailGrouping(wide);
